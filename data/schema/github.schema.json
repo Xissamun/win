@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://xissamun.github.io/win/schema/github.schema.json",
+  "title": "GitHub release packages",
+  "type": "object",
+  "required": ["schemaVersion", "packages"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "packages": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/package" }
+    }
+  },
+  "definitions": {
+    "package": {
+      "type": "object",
+      "required": ["id", "repo", "assetPattern", "installer"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "repo": { "type": "string", "pattern": "^[^/]+/[^/]+$" },
+        "assetPattern": {
+          "type": "string",
+          "description": "Regular expression matched against release asset names."
+        },
+        "installer": {
+          "type": "string",
+          "enum": ["msi", "nsis", "inno", "portableZip", "exe"]
+        },
+        "installArgs": { "type": "array", "items": { "type": "string" } },
+        "portablePath": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "tags": {
+          "type": "array",
+          "items": { "enum": ["common", "desktop", "laptop"] },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

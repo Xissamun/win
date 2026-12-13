@@ -1,0 +1,23 @@
+﻿<Window x:Class="WinHello.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinHello"
+        Height="560"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#111417"
+        Foreground="#E6E6E6"
+        FontFamily="Segoe UI">
+    <Grid Margin="32">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="34"
+                       FontWeight="SemiBold"
+                       Text="WinHello" />
+            <TextBlock Margin="0,12,0,0"
+                       HorizontalAlignment="Center"
+                       Foreground="#9AA4AD"
+                       Text="Каркас приложения готов. Этап 0." />
+        </StackPanel>
+    </Grid>
+</Window>

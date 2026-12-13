@@ -1,0 +1,39 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Tests
+TestResults/
+coverage*.xml
+coverage*.json
+*.coverage
+*.coverageinfo
+
+# Logs and local runtime data
+logs/
+*.log
+local/
+data/local/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Secrets (never commit these)
+*.secret
+secrets.json
+.env
+.env.*

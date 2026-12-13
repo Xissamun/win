@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://xissamun.github.io/win/schema/winget.schema.json",
+  "title": "winget packages",
+  "type": "object",
+  "required": ["schemaVersion", "packages"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "description": "Exact winget package identifier." },
+          "name": { "type": "string" },
+          "source": { "type": "string", "default": "winget" },
+          "scope": { "type": "string", "enum": ["machine", "user"] },
+          "optional": { "type": "boolean", "default": false },
+          "tags": {
+            "type": "array",
+            "items": { "enum": ["common", "desktop", "laptop"] },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

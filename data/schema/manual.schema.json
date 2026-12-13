@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://xissamun.github.io/win/schema/manual.schema.json",
+  "title": "Manual software cards",
+  "type": "object",
+  "required": ["schemaVersion", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "downloadUrl": { "type": "string", "format": "uri" },
+          "notes": { "type": "string" },
+          "detect": {
+            "type": "object",
+            "description": "How to consider the item already installed.",
+            "properties": {
+              "wingetId": { "type": "string" },
+              "path": { "type": "string" },
+              "registry": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "tags": {
+            "type": "array",
+            "items": { "enum": ["common", "desktop", "laptop"] },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

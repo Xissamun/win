@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://xissamun.github.io/win/schema/defender.schema.json",
+  "title": "Microsoft Defender preferences",
+  "type": "object",
+  "required": ["schemaVersion", "settings"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "value"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "PUAProtection",
+              "EnableNetworkProtection",
+              "CloudBlockLevel",
+              "SubmitSamplesConsent"
+            ]
+          },
+          "value": { "type": "string" }
+        }
+      }
+    }
+  }
+}

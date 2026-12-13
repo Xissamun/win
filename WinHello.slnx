@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinHello.App/WinHello.App.csproj" />
+    <Project Path="src/WinHello.Cli/WinHello.Cli.csproj" />
+    <Project Path="src/WinHello.Core/WinHello.Core.csproj" />
+    <Project Path="src/WinHello.Infrastructure/WinHello.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinHello.Tests/WinHello.Tests.csproj" />
+  </Folder>
+</Solution>
