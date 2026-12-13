@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    { "id": "Microsoft.PowerShell", "name": "PowerShell 7", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.WindowsTerminal", "name": "Windows Terminal", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.VisualStudioCode", "name": "Visual Studio Code", "scope": "user", "tags": ["common"] },
+    { "id": "Git.Git", "name": "Git", "scope": "machine", "tags": ["common"] },
+    { "id": "7zip.7zip", "name": "7-Zip", "scope": "machine", "tags": ["common"] },
+    { "id": "Notepad++.Notepad++", "name": "Notepad++", "scope": "machine", "tags": ["common"] },
+    { "id": "Bitwarden.Bitwarden", "name": "Bitwarden", "scope": "user", "tags": ["common"] },
+    { "id": "Mozilla.Firefox", "name": "Firefox", "scope": "machine", "tags": ["common"] },
+    { "id": "Google.Chrome", "name": "Google Chrome", "scope": "machine", "tags": ["common"] },
+    { "id": "Telegram.TelegramDesktop", "name": "Telegram", "scope": "user", "tags": ["common"] },
+    { "id": "Discord.Discord", "name": "Discord", "scope": "user", "tags": ["common"] },
+    { "id": "Spotify.Spotify", "name": "Spotify", "scope": "user", "tags": ["common"] },
+    { "id": "Microsoft.PowerToys", "name": "PowerToys", "scope": "machine", "tags": ["desktop"] },
+    { "id": "Valve.Steam", "name": "Steam", "scope": "machine", "tags": ["desktop"] },
+    { "id": "Vivaldi.Vivaldi", "name": "Vivaldi", "scope": "user", "tags": ["desktop"] },
+    { "id": "RustDesk.RustDesk", "name": "RustDesk", "scope": "machine", "optional": true, "tags": ["common"] }
+  ]
+}

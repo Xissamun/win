@@ -25,6 +25,10 @@
     <None Include="..\..\data\asr-rules.json" Link="data\asr-rules.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\data\defender.json" Link="data\defender.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\data\exploit-protection.json" Link="data\exploit-protection.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\manifest.json" Link="data\manifest.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\winget.json" Link="data\winget.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\github.json" Link="data\github.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\manual.json" Link="data\manual.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

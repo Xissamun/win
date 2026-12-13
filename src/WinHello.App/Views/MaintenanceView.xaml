@@ -1,0 +1,51 @@
+<UserControl x:Class="WinHello.App.Views.MaintenanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Обслуживание" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource PageSubtitle}"
+                       Text="Точки восстановления, проверка целостности SFC и восстановление компонентов DISM." />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <Button Content="Обновить статус" Command="{Binding StatusCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <Button Content="Создать точку" Style="{StaticResource PrimaryButton}"
+                    Command="{Binding CreateRestorePointCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <Button Content="SFC /scannow" Command="{Binding SfcCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <Button Content="DISM /RestoreHealth" Command="{Binding DismCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <ProgressBar Width="140" VerticalAlignment="Center"
+                         Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="System Restore" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding RestoreStatus}" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0"
+                               Text="Проверки SFC и DISM могут занять от 10 до 60 минут. Их вывод дублируется в журнал внизу окна." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Последняя операция" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding LastResult}" />
+                    <TextBlock Text="{Binding Error}" Foreground="{StaticResource DangerBrush}" Margin="0,8,0,0"
+                               Visibility="{Binding Error, Converter={StaticResource StringToVisibility}}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

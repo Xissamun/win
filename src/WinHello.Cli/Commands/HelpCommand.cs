@@ -30,6 +30,26 @@ internal static class HelpCommand
         Console.WriteLine("  asr validate      [--file path]");
         Console.WriteLine("  defender show     [--file path]");
         Console.WriteLine();
+        Console.WriteLine("Configs:");
+        Console.WriteLine("  configs list      [--profile ...] [--file path]");
+        Console.WriteLine("  configs validate  [--file path]");
+        Console.WriteLine("  configs plan      [--profile ...] [--root configs]");
+        Console.WriteLine("  configs apply     [--profile ...] [--root configs] [--dry-run]");
+        Console.WriteLine("  configs backup    [--profile ...] [--root configs] [--dry-run]");
+        Console.WriteLine("  configs sync      [--profile ...] [--root configs] [--message text]");
+        Console.WriteLine();
+        Console.WriteLine("Git:");
+        Console.WriteLine("  git status | commit --message text | push | pull   [--root path]");
+        Console.WriteLine();
+        Console.WriteLine("Software:");
+        Console.WriteLine("  software list | validate | installed | upgrades | upgrade");
+        Console.WriteLine("  software install (--id id | --all) [--profile ...]");
+        Console.WriteLine("  software export --path file");
+        Console.WriteLine("  software github | download --id id | manual");
+        Console.WriteLine();
+        Console.WriteLine("Maintenance:");
+        Console.WriteLine("  maintenance status | restore [--description text] | sfc | dism");
+        Console.WriteLine();
         Console.WriteLine("Default data files are searched in data/ upwards from the executable.");
         return 0;
     }

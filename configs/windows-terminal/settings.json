@@ -1,0 +1,19 @@
+{
+  "$help": "https://aka.ms/terminal-documentation",
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "defaultProfile": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+  "copyOnSelect": true,
+  "copyFormatting": "none",
+  "profiles": {
+    "defaults": {
+      "font": {
+        "face": "Cascadia Code",
+        "size": 11
+      },
+      "opacity": 95,
+      "useAcrylic": true
+    }
+  },
+  "theme": "dark",
+  "launchMode": "default"
+}

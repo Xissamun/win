@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "id": "vscode-settings",
+      "source": "vscode/settings.json",
+      "target": "%APPDATA%\\Code\\User\\settings.json",
+      "processes": ["Code"],
+      "strategy": "jsonMerge",
+      "tags": ["common"]
+    },
+    {
+      "id": "windows-terminal-settings",
+      "source": "windows-terminal/settings.json",
+      "target": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\settings.json",
+      "processes": ["WindowsTerminal"],
+      "strategy": "jsonMerge",
+      "tags": ["common"]
+    },
+    {
+      "id": "powershell-profile",
+      "source": "powershell/profile.ps1",
+      "target": "%USERPROFILE%\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+      "strategy": "overwrite",
+      "tags": ["common"]
+    }
+  ]
+}

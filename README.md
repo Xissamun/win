@@ -12,6 +12,10 @@
 - Этап 1 — движок твиков реестра: `plan` / `apply` / `revert` с журналом прежних значений.
 - Этап 2 — безопасность (ASR, Defender, Exploit Protection), обязательная точка
   восстановления, снимок и откат; `bootstrap.ps1`, `autounattend.xml`, `RECOVERY.md`.
+- Этап 3 — развёртывание: каталоги ПО (winget, GitHub Releases, вручную),
+  SHA256-сравнение конфигов, стратегии `overwrite`/`jsonMerge`/`textAppend`,
+  резервные копии, git-синхронизация, обслуживание (SFC, DISM, точки
+  восстановления) и WPF-интерфейс с журналом выполнения в реальном времени.
 
 ## Структура
 
@@ -19,14 +23,22 @@
 src/
   WinHello.App            WPF-оболочка (MVVM, CommunityToolkit.Mvvm)
   WinHello.Core           доменные модели и абстракции (без привязки к ОС)
+    Deployment/           манифест конфигов, план, применение, бэкап
+    Software/             каталоги winget/GitHub/ручной установки
+    Git/                  абстракция git-операций
+    Maintenance/          точки восстановления, SFC, DISM
   WinHello.Infrastructure пути, логирование, запуск процессов, state store, DI
   WinHello.Cli            headless-раннер для тестов и автоматизации
 tests/
   WinHello.Tests          xUnit
 data/
   schema/                 JSON-схемы публичных данных
+  manifest.json           какие файлы из configs/ куда и как разворачивать
+  winget.json             каталог пакетов winget
+  github.json             каталог релизов GitHub с SHA256
+  manual.json             карточки ручной установки
 deploy/                   autounattend.xml, bootstrap.ps1, RECOVERY.md
-configs/                  личные конфиги (этап 3)
+configs/                  личные конфиги, синхронизируемые через git
 ```
 
 ## Сборка и тесты
@@ -55,6 +67,25 @@ dotnet run --project src/WinHello.Cli -- security apply --dry-run
 dotnet run --project src/WinHello.Cli -- security verify
 dotnet run --project src/WinHello.Cli -- asr list
 dotnet run --project src/WinHello.Cli -- defender show
+
+dotnet run --project src/WinHello.Cli -- software validate
+dotnet run --project src/WinHello.Cli -- software list --profile desktop
+dotnet run --project src/WinHello.Cli -- software installed
+dotnet run --project src/WinHello.Cli -- software upgrades
+dotnet run --project src/WinHello.Cli -- software install --id Microsoft.PowerShell
+dotnet run --project src/WinHello.Cli -- software github
+dotnet run --project src/WinHello.Cli -- software manual
+
+dotnet run --project src/WinHello.Cli -- configs validate
+dotnet run --project src/WinHello.Cli -- configs plan --profile desktop
+dotnet run --project src/WinHello.Cli -- configs apply --profile desktop --dry-run
+dotnet run --project src/WinHello.Cli -- configs backup --dry-run
+dotnet run --project src/WinHello.Cli -- configs sync --message "configs: sync"
+
+dotnet run --project src/WinHello.Cli -- git status
+dotnet run --project src/WinHello.Cli -- maintenance status
+dotnet run --project src/WinHello.Cli -- maintenance sfc
+dotnet run --project src/WinHello.Cli -- maintenance dism
 ```
 
 `doctor` печатает окружение и проверяет state store и запуск процессов.
@@ -92,6 +123,60 @@ dotnet run --project src/WinHello.Cli -- defender show
 Поддерживаются профили `common`, `desktop`, `laptop`, корни `HKLM`/`HKCU`/
 `HKCR`/`HKU`/`HKCC` с суффиксом `32`/`64`, типы `dword`, `qword`, `string`,
 `expandString`, `multiString`, `binary`.
+
+## Программы
+
+Три каталога в `data/`:
+
+- `winget.json` — пакеты для `winget install` (id, профили, scope, optional).
+- `github.json` — прямые ссылки на релизы GitHub: `repo`, шаблон имени asset,
+  тип установщика (`exe`, `msi`, `msix`, `portableZip`) и ожидаемый `sha256`.
+  Хеш проверяется после скачивания, при несовпадении файл удаляется.
+- `manual.json` — карточки со ссылкой на сайт, где установка выполняется вручную.
+
+`software install` идёт через `winget install --id ... --accept-*`;
+`software upgrades` и `software install --all` обновляют/ставят всё
+необязательное по профилю. Артефакты GitHub скачиваются в
+`%LOCALAPPDATA%\WinHello\cache\downloads`.
+
+## Конфиги
+
+`data/manifest.json` описывает, какие файлы из `configs/` куда копировать:
+
+- `source` — путь внутри `configs/`; абсолютные пути и `..` запрещены;
+- `target` — путь в профиле пользователя (поддерживаются `%APPDATA%`,
+  `%LOCALAPPDATA%`, `%USERPROFILE%`, `%DOCUMENTS%`);
+- `strategy` — `overwrite`, `jsonMerge` (слияние JSON с сохранением чужих
+  ключей) или `textAppend` (идемпотентное дописывание блока);
+- `processes` — процессы, которые закрываются перед записью;
+- `tags` — профили, для которых действует запись.
+
+`configs plan` сравнивает SHA256 источника и цели. `configs apply` перед
+перезаписью существующего файла складывает его копию в
+`%LOCALAPPDATA%\WinHello\backups\configs\<timestamp>`. `configs backup`
+делает обратное — копирует текущее состояние системы в репозиторий, а
+`configs sync` дополнительно выполняет `git add -A`, `git commit` и `git push`.
+
+## Интерфейс
+
+`WinHello.App` — WPF-оболочка на MVVM (CommunityToolkit.Mvvm) с тёмной темой:
+страницы `Обзор`, `Твики`, `Безопасность`, `Программы`, `Конфиги`,
+`Обслуживание`, переключатель профиля `Desktop`/`Laptop` в шапке и
+встроенная консоль журнала, куда в реальном времени дублируется stdout
+PowerShell, winget и git.
+
+Запуск:
+
+```powershell
+dotnet run --project src/WinHello.App
+```
+
+## Обслуживание
+
+`maintenance status` показывает доступность System Restore и число точек;
+`restore` создаёт точку; `sfc` запускает `sfc /scannow`; `dism` —
+`DISM /Online /Cleanup-Image /RestoreHealth`. Операции требуют прав
+администратора и могут занимать от 10 до 60 минут.
 
 ## Требования
 

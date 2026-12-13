@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "nvidia-driver",
+      "name": "Драйвер NVIDIA",
+      "url": "https://www.nvidia.com/ru-ru/drivers/",
+      "notes": "Установить драйвер после Windows Update, если версия устарела.",
+      "detect": { "wingetId": "Nvidia.GeForceExperience" },
+      "tags": ["desktop"]
+    },
+    {
+      "id": "amd-chipset",
+      "name": "Чипсет AMD",
+      "url": "https://www.amd.com/ru/support/download/chipsets",
+      "notes": "Выбрать актуальный пакет для материнской платы.",
+      "tags": ["desktop"]
+    },
+    {
+      "id": "intel-driver-support",
+      "name": "Intel Driver & Support Assistant",
+      "url": "https://www.intel.ru/content/www/ru/ru/support/intel-driver-support-assistant.html",
+      "tags": ["common"]
+    },
+    {
+      "id": "asus-armoury",
+      "name": "ASUS Armoury Crate",
+      "url": "https://www.asus.com/ru/support/faq/1043789/",
+      "notes": "Только для материнских плат ASUS.",
+      "tags": ["desktop"]
+    },
+    {
+      "id": "lenovo-vantage",
+      "name": "Lenovo Vantage",
+      "url": "https://www.lenovo.com/ru/ru/lenovo-vantage/",
+      "notes": "Обновления BIOS и драйверов для ноутбуков Lenovo.",
+      "tags": ["laptop"]
+    }
+  ]
+}

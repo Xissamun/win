@@ -1,0 +1,207 @@
+<UserControl x:Class="WinHello.App.Views.SoftwareView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Root" Padding="14,7" Margin="0,0,6,0" CornerRadius="6"
+                                Background="Transparent">
+                            <ContentPresenter ContentSource="Header" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background"
+                                        Value="{StaticResource PanelAltBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#243A57" />
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Программы" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource PageSubtitle}"
+                       Text="Winget, релизы GitHub и карточки ручной установки для выбранного профиля." />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <Button Content="Обновить каталог" Command="{Binding RefreshCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <Button Content="Установить всё" Style="{StaticResource PrimaryButton}"
+                    Command="{Binding InstallAllWingetCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <Button Content="Обновить пакеты" Command="{Binding UpgradeAllCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <Button Content="Экспорт winget" Command="{Binding ExportCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <ProgressBar Width="120" VerticalAlignment="Center"
+                         Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="{Binding LastOperation}" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8" />
+            <TextBlock Text="{Binding Error}" Foreground="{StaticResource DangerBrush}" Margin="0,0,0,8"
+                       Visibility="{Binding Error, Converter={StaticResource StringToVisibility}}" />
+        </StackPanel>
+
+        <TabControl Grid.Row="3" Margin="0,4,0,0">
+            <TabItem Header="Winget">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{Binding WingetSummary}"
+                               Foreground="{StaticResource MutedBrush}" Margin="2,6,0,8" />
+                    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                        <ListBox ItemsSource="{Binding WingetRows}" Style="{StaticResource RowListBox}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="8,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="120" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                            <TextBlock Style="{StaticResource MutedText}" Text="{Binding Id}" />
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Column="1" Text="{Binding Details}"
+                                                   Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+
+                                        <TextBlock Grid.Column="2" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="не установлено" />
+                                                    <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Installed}" Value="True">
+                                                            <Setter Property="Text" Value="установлено" />
+                                                            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding UpgradeAvailable}" Value="True">
+                                                            <Setter Property="Text" Value="есть обновление" />
+                                                            <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+
+                                        <Button Grid.Column="3" Content="Установить"
+                                                Margin="0" Padding="10,5"
+                                                Command="{Binding DataContext.InstallWingetCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding Installed, Converter={StaticResource InverseBoolean}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="GitHub Releases">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{Binding GithubSummary}"
+                               Foreground="{StaticResource MutedBrush}" Margin="2,6,0,8" />
+                    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                        <ListBox ItemsSource="{Binding GithubRows}" Style="{StaticResource RowListBox}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="8,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="110" />
+                                            <ColumnDefinition Width="110" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                            <TextBlock Style="{StaticResource MutedText}" Text="{Binding Repo}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Installer}"
+                                                   Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="последний релиз"
+                                                   Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                                        <Button Grid.Column="3" Content="Скачать" Margin="0" Padding="10,5"
+                                                Command="{Binding DataContext.DownloadGithubCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Вручную">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{Binding ManualSummary}"
+                               Foreground="{StaticResource MutedBrush}" Margin="2,6,0,8" />
+                    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                        <ListBox ItemsSource="{Binding ManualRows}" Style="{StaticResource RowListBox}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="8,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="220" />
+                                            <ColumnDefinition Width="120" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                            <TextBlock Style="{StaticResource MutedText}" Text="{Binding Notes}"
+                                                       TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Url}"
+                                                   Style="{StaticResource MutedText}"
+                                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                                   VerticalAlignment="Center" ToolTip="{Binding Url}" />
+                                        <Button Grid.Column="2" Content="Открыть сайт" Margin="0" Padding="10,5"
+                                                Command="{Binding DataContext.OpenManualCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

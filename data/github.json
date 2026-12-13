@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "id": "files",
+      "name": "Files",
+      "repo": "files-community/Files",
+      "assetPattern": "\\.msi$",
+      "installer": "msi",
+      "tags": ["common"]
+    },
+    {
+      "id": "sharex",
+      "name": "ShareX",
+      "repo": "ShareX/ShareX",
+      "assetPattern": "\\.exe$",
+      "installer": "exe",
+      "installArgs": ["/S"],
+      "tags": ["desktop"]
+    },
+    {
+      "id": "nerd-fonts",
+      "name": "Nerd Fonts",
+      "repo": "ryanoasis/nerd-fonts",
+      "assetPattern": "JetBrainsMono\\.zip$",
+      "installer": "portableZip",
+      "portablePath": "NerdFonts\\JetBrainsMono",
+      "tags": ["common"]
+    }
+  ]
+}
