@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "settings": [
+    {
+      "name": "PUAProtection",
+      "value": "Enabled",
+      "reason": "Блокировать потенциально нежелательные приложения."
+    },
+    {
+      "name": "EnableNetworkProtection",
+      "value": "Enabled",
+      "reason": "Блокировать опасные сетевые подключения и фишинговые адреса."
+    },
+    {
+      "name": "CloudBlockLevel",
+      "value": "High",
+      "reason": "Агрессивная облачная проверка неизвестных файлов."
+    },
+    {
+      "name": "SubmitSamplesConsent",
+      "value": "SendSafeSamples",
+      "reason": "Отправлять только безопасные образцы, без потенциально личных файлов."
+    }
+  ]
+}

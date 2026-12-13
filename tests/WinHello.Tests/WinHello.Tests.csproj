@@ -22,6 +22,9 @@
 
   <ItemGroup>
     <None Include="..\..\data\tweaks.json" Link="data\tweaks.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\asr-rules.json" Link="data\asr-rules.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\defender.json" Link="data\defender.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\exploit-protection.json" Link="data\exploit-protection.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

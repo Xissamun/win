@@ -7,6 +7,7 @@ using WinHello.Infrastructure.Logging;
 var services = new ServiceCollection();
 services.AddWinHelloCore();
 services.AddWinHelloTweaks();
+services.AddWinHelloSecurity();
 services.AddSingleton<ILogSink, ConsoleLogSink>();
 
 using var provider = services.BuildServiceProvider();
@@ -22,6 +23,9 @@ try
         "version" or "-v" or "--version" => VersionCommand.Run(),
         "doctor" => await DoctorCommand.RunAsync(provider),
         "tweaks" => await TweaksCommand.RunAsync(args, provider),
+        "security" => await SecurityCommand.RunAsync(args, provider),
+        "asr" => AsrCommand.Run(args, provider),
+        "defender" => await DefenderCommand.RunAsync(args, provider),
         _ => Unknown(command),
     };
 }

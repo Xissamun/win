@@ -20,7 +20,17 @@ internal static class HelpCommand
         Console.WriteLine("  tweaks revert");
         Console.WriteLine("  tweaks validate [--file path]");
         Console.WriteLine();
-        Console.WriteLine("Default data file: data/tweaks.json (searched upwards from the executable).");
+        Console.WriteLine("Security:");
+        Console.WriteLine("  security status");
+        Console.WriteLine("  security plan     [--asr path] [--defender path] [--exploit path]");
+        Console.WriteLine("  security apply    [--dry-run] [--asr path] [--defender path] [--exploit path]");
+        Console.WriteLine("  security verify   [--asr path] [--defender path] [--exploit path]");
+        Console.WriteLine("  security revert");
+        Console.WriteLine("  asr list          [--file path]");
+        Console.WriteLine("  asr validate      [--file path]");
+        Console.WriteLine("  defender show     [--file path]");
+        Console.WriteLine();
+        Console.WriteLine("Default data files are searched in data/ upwards from the executable.");
         return 0;
     }
 }

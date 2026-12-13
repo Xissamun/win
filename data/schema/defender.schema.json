@@ -23,7 +23,8 @@
               "SubmitSamplesConsent"
             ]
           },
-          "value": { "type": "string" }
+          "value": { "type": "string" },
+          "reason": { "type": "string" }
         }
       }
     }
