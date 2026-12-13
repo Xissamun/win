@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AnalysisLevel>latest</AnalysisLevel>
     <Deterministic>true</Deterministic>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Company>Xissamun</Company>
     <Product>WinHello</Product>
     <Authors>Xissamun</Authors>
