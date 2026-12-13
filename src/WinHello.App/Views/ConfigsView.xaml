@@ -24,6 +24,8 @@
                     IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
             <Button Content="Сохранить из системы" Command="{Binding BackupCommand}"
                     IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
+            <Button Content="Добавить конфиг" Command="{Binding AddCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
             <Button Content="Синхронизировать с GitHub" Command="{Binding SyncCommand}"
                     IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolean}}" />
             <Button Content="Открыть папку" Command="{Binding OpenConfigsCommand}" />

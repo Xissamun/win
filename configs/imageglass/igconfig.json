@@ -1,0 +1,352 @@
+﻿{
+  "_Metadata": {
+    "Description": "ImageGlass Configuration File",
+    "Version": 10
+  },
+  "ShowToolbar": true,
+  "ShowToolbarInFullscreen": false,
+  "ShowGallery": true,
+  "ShowGalleryInFullscreen": false,
+  "ShowGalleryFileName": true,
+  "ShowAppIcon": true,
+  "EnableMainWindowMaximized": true,
+  "EnableSettingsWindowMaximized": false,
+  "EnableSlideshowCountdown": true,
+  "EnableSlideshowRandomInterval": false,
+  "EnableLoopSlideshow": true,
+  "EnableFullscreenSlideshow": true,
+  "EnableFrameless": false,
+  "EnableFullScreen": false,
+  "EnableLoopBackNavigation": true,
+  "EnableAutoSwitchSiblingDir": false,
+  "EnableMultiInstances": true,
+  "EnableWindowTopMost": false,
+  "EnableFreePan": false,
+  "EnableDeleteConfirmation": true,
+  "EnableSaveConfirmation": true,
+  "EnablePreserveModifiedDate": false,
+  "EnableOpenSaveAsInCurrentFolder": true,
+  "EnableWelcomeImage": true,
+  "EnableLastSeenImage": true,
+  "EnableVectorRenderer": true,
+  "EnableHdrToneMapping": true,
+  "EnableAlwaysApplyColorProfile": false,
+  "EnableNavigationButtons": true,
+  "EnableSubfoldersLoading": false,
+  "EnableHiddenImagesLoading": false,
+  "EnableImageFolderGrouping": false,
+  "EnableExplorerSortOrder": true,
+  "EnableWindowFit": false,
+  "EnableCenterWindowFit": true,
+  "EnableOnlyLoadRawPreview": false,
+  "EnableOnlyLoadNonRawPreview": false,
+  "EnableImagePreview": true,
+  "EnableGalleryShellThumbnail": true,
+  "EnableCopyMultipleFiles": true,
+  "EnableCutMultipleFiles": true,
+  "EnableFileWatcher": true,
+  "EnableAutoOpenNewAddedImage": false,
+  "EnableDebug": false,
+  "QuickSetupVersion": 10,
+  "PanMargin": 0,
+  "PanSpeed": 20,
+  "ZoomSpeed": 0,
+  "SlideshowInterval": 5,
+  "SlideshowIntervalTo": 5,
+  "SlideshowImagesToNotifySound": 0,
+  "ThumbnailSize": 70,
+  "GalleryCacheSizeInMb": 100,
+  "GalleryColumns": 3,
+  "CacheMaxMemoryInMb": 1000,
+  "CacheMaxFileSizeInMb": 100,
+  "CacheMaxDimension": 8000,
+  "ZoomLockValue": 82.36111111111111,
+  "ToolbarIconHeight": 24,
+  "ImageEditQuality": 80,
+  "InAppMessageDuration": 2000,
+  "PreviewMinWidth": 0,
+  "PreviewMinHeight": 0,
+  "AutoUpdate": "2026-09-20T05:35:02.9823956Z",
+  "UpdateSkippedVersion": "",
+  "ColorProfile": "CurrentMonitorProfile",
+  "LastSeenImagePath": "C:\\Program Files (x86)\\Steam\\userdata\\1039895376\\760\\remote\\1547000\\screenshots\\20260920083423_1.jpg",
+  "LastOpenedTool": "",
+  "LastOpenedSetting": "",
+  "BackgroundColor": "#00000000",
+  "SlideshowBackgroundColor": "#000000",
+  "DarkTheme": "Kobe",
+  "LightTheme": "Kobe-Light",
+  "Language": "Russian.iglang.json",
+  "CheckerboardMode": "None",
+  "BrowsingMode": "Turbo",
+  "ImageLoadingOrder": "Name",
+  "ImageLoadingOrderType": "Asc",
+  "ZoomMode": "AutoZoom",
+  "ImageInterpolationScaleDown": "LinearMipmapNearest",
+  "ImageInterpolationScaleUp": "Nearest",
+  "AfterEditingAction": 0,
+  "WindowBackdrop": "Mica",
+  "MainWindowBounds": "200;200;800;500",
+  "SettingsWindowBounds": "200;200;900;580",
+  "ZoomLevels": "",
+  "EditApps": {},
+  "FileFormats": ".3fr;.ari;.arw;.avif;.bay;.bmp;.cap;.cr2;.cr3;.crw;.cur;.cut;.dcr;.dcs;.dds;.dib;.dng;.drf;.eip;.emf;.erf;.exif;.exr;.fax;.fff;.fits;.flif;.gif;.gifv;.gpr;.hdr;.heic;.heif;.hif;.ico;.iiq;.jfif;.jp2;.jpe;.jpeg;.jpg;.jxl;.k25;.kdc;.mdc;.mef;.mjpeg;.mos;.mrw;.nef;.nrw;.obm;.orf;.pbm;.pcx;.pef;.pgm;.png;.ppm;.psb;.psd;.ptx;.pxn;.qoi;.r3d;.raf;.raw;.rw2;.rwl;.rwz;.sr2;.srf;.srw;.svg;.svgz;.tga;.tif;.tiff;.viff;.webp;.wmf;.wpg;.x3f;.xbm;.xpm;.xv",
+  "ImageInfoTags": "Name;ListCount;FrameCount;Zoom;Dimension;FileSize;ColorSpace;HdrInfo;ExifRating;DateTimeAuto;AppName",
+  "MenuHotkeys": {},
+  "MouseClickActions": {},
+  "MouseWheelActions": {},
+  "Layout": {},
+  "PluginTrust": {},
+  "Tools": [
+    {
+      "ToolId": "Tool_ExifGlass",
+      "ToolName": "ExifGlass - EXIF Metadata viewer",
+      "Executable": "exifglass",
+      "Arguments": "<file>",
+      "IsIntegrated": true,
+      "Hotkeys": [
+        "X"
+      ]
+    }
+  ],
+  "ToolSettings": {},
+  "ToolbarButtons": [
+    {
+      "Id": "Btn_OpenFile",
+      "Image": "OpenFile",
+      "Text": "Menu_MnuOpenFile",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Right",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_OpenFile",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "Btn_ViewPreviousImage",
+      "Image": "ViewPreviousImage",
+      "Text": "Menu_MnuViewPrevious",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ViewPrevious",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "Btn_ViewNextImage",
+      "Image": "ViewNextImage",
+      "Text": "Menu_MnuViewNext",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ViewNext",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "SEPARATOR",
+      "Image": "",
+      "Text": "",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left"
+    },
+    {
+      "Id": "Btn_RotateLeft",
+      "Image": "RotateLeft",
+      "Text": "Menu_MnuRotateLeft",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_Rotate",
+        "Argument": "Left"
+      }
+    },
+    {
+      "Id": "Btn_RotateRight",
+      "Image": "RotateRight",
+      "Text": "Menu_MnuRotateRight",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_Rotate",
+        "Argument": "Right"
+      }
+    },
+    {
+      "Id": "Btn_FlipHorz",
+      "Image": "FlipHorz",
+      "Text": "Menu_MnuFlipHorizontal",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_FlipImage",
+        "Argument": "Horizontal"
+      }
+    },
+    {
+      "Id": "Btn_FlipVert",
+      "Image": "FlipVert",
+      "Text": "Menu_MnuFlipVertical",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_FlipImage",
+        "Argument": "Vertical"
+      }
+    },
+    {
+      "Id": "Btn_Crop",
+      "Image": "Crop",
+      "Text": "Menu_MnuCropTool",
+      "ShowText": false,
+      "ConfigBinding": "LastOpenedTool",
+      "ConfigBindingValue": "Tool_CropImage",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ToggleTool",
+        "Argument": "Tool_CropImage"
+      }
+    },
+    {
+      "Id": "Btn_ColorPicker",
+      "Image": "ColorPicker",
+      "Text": "Menu_MnuColorPicker",
+      "ShowText": false,
+      "ConfigBinding": "LastOpenedTool",
+      "ConfigBindingValue": "Tool_ColorPicker",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ToggleTool",
+        "Argument": "Tool_ColorPicker"
+      }
+    },
+    {
+      "Id": "SEPARATOR",
+      "Image": "",
+      "Text": "",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left"
+    },
+    {
+      "Id": "Btn_Refresh",
+      "Image": "Refresh",
+      "Text": "Menu_MnuRefresh",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_Refresh",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "Btn_Gallery",
+      "Image": "Gallery",
+      "Text": "Menu_MnuToggleGallery",
+      "ShowText": false,
+      "ConfigBinding": "ShowGallery",
+      "ConfigBindingValue": "True",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ToggleGallery",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "Btn_Checkerboard",
+      "Image": "Checkerboard",
+      "Text": "Menu_MnuToggleCheckerboard",
+      "ShowText": false,
+      "ConfigBinding": "CheckerboardMode",
+      "ConfigBindingValue": "!None",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ToggleCheckerboard",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "Btn_FullScreen",
+      "Image": "FullScreen",
+      "Text": "Menu_MnuFullScreen",
+      "ShowText": false,
+      "ConfigBinding": "EnableFullScreen",
+      "ConfigBindingValue": "True",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ToggleFullScreen",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "Btn_Slideshow",
+      "Image": "Slideshow",
+      "Text": "Menu_MnuSlideshow",
+      "ShowText": false,
+      "ConfigBinding": "EnableSlideshow",
+      "ConfigBindingValue": "True",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_ToggleSlideshow",
+        "Argument": ""
+      }
+    },
+    {
+      "Id": "SEPARATOR",
+      "Image": "",
+      "Text": "",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left"
+    },
+    {
+      "Id": "Btn_Delete",
+      "Image": "Delete",
+      "Text": "Menu_MnuMoveToRecycleBin",
+      "ShowText": false,
+      "ConfigBinding": "",
+      "ConfigBindingValue": "",
+      "Alignment": "Left",
+      "OnClick": {
+        "Hotkeys": [],
+        "Executable": "IG_Delete",
+        "Argument": ""
+      }
+    }
+  ]
+}

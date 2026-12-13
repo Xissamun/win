@@ -2,29 +2,22 @@
   "schemaVersion": 1,
   "packages": [
     {
-      "id": "files",
-      "name": "Files",
-      "repo": "files-community/Files",
-      "assetPattern": "\\.msi$",
-      "installer": "msi",
+      "id": "translumo",
+      "name": "Translumo",
+      "category": "utilities",
+      "repo": "Danily07/Translumo",
+      "assetPattern": "^Translumo_.*\\.zip$",
+      "installer": "portableZip",
+      "portablePath": "Translumo",
       "tags": ["common"]
     },
     {
-      "id": "sharex",
-      "name": "ShareX",
-      "repo": "ShareX/ShareX",
-      "assetPattern": "\\.exe$",
-      "installer": "exe",
-      "installArgs": ["/S"],
-      "tags": ["desktop"]
-    },
-    {
-      "id": "nerd-fonts",
-      "name": "Nerd Fonts",
-      "repo": "ryanoasis/nerd-fonts",
-      "assetPattern": "JetBrainsMono\\.zip$",
-      "installer": "portableZip",
-      "portablePath": "NerdFonts\\JetBrainsMono",
+      "id": "clash-verge",
+      "name": "Clash Verge Rev",
+      "category": "network",
+      "repo": "clash-verge-rev/clash-verge-rev",
+      "assetPattern": "_x64-setup\\.exe$",
+      "installer": "nsis",
       "tags": ["common"]
     }
   ]

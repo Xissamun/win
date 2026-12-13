@@ -42,6 +42,10 @@ public sealed class AppData
 
     public string ManifestFile => Path.Combine(DataDirectory, "manifest.json");
 
+    public string ManifestPath => ManifestFile;
+
+    public string ConfigManifestPath => ManifestFile;
+
     public string WingetFile => Path.Combine(DataDirectory, "winget.json");
 
     public string GithubFile => Path.Combine(DataDirectory, "github.json");

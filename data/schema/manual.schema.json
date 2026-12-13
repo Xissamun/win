@@ -16,6 +16,7 @@
         "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
+          "category": { "$ref": "#/definitions/category" },
           "url": { "type": "string", "format": "uri" },
           "downloadUrl": { "type": "string", "format": "uri" },
           "notes": { "type": "string" },
@@ -36,6 +37,16 @@
           }
         }
       }
+    }
+  },
+  "definitions": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "development", "browsers", "communication", "media", "graphics",
+        "gaming", "utilities", "system", "security", "drivers",
+        "runtimes", "office", "network", "other"
+      ]
     }
   }
 }

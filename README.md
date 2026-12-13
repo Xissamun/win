@@ -19,6 +19,10 @@
 - Этап 4 — CI/CD: GitHub Actions собирает автономный single-file `WinHello.exe`
   (`win-x64`, .NET 10), публикует релиз с `SHA256SUMS` и выкладывает статический
   сайт с данными и скриптами на GitHub Pages.
+- Этап 5 — данные с текущего ПК: 98 твиков реестра (O&O recommended + WinUtil,
+  без буфера обмена), каталог программ с категориями, курируемые конфиги и
+  добавление новых конфигов из GUI/CLI; ручная разметка диска в `autounattend.xml`
+  и ожидание интернета в `bootstrap.ps1`.
 
 ## Структура
 
@@ -160,6 +164,13 @@ dotnet run --project src/WinHello.Cli -- maintenance dism
 `HKCR`/`HKU`/`HKCC` с суффиксом `32`/`64`, типы `dword`, `qword`, `string`,
 `expandString`, `multiString`, `binary`.
 
+Каталог объединяет рекомендованные настройки O&O ShutUp10 и твики WinUtil,
+переписанные нативно в реестр: телеметрия, рекламный идентификатор, журнал
+действий, поиск и Cortana, рекомендации меню Пуск, Edge, службы телеметрии
+(`Start=4`), Game DVR, интерфейс и питание. Всё, что касается буфера обмена и
+истории буфера, намеренно исключено. Служебные твики меняют только параметр
+`Start` службы и требуют перезагрузки; удаление пакетов Appx в набор не входит.
+
 ## Программы
 
 Три каталога в `data/`:
@@ -169,6 +180,11 @@ dotnet run --project src/WinHello.Cli -- maintenance dism
   тип установщика (`exe`, `msi`, `msix`, `portableZip`) и ожидаемый `sha256`.
   Хеш проверяется после скачивания, при несовпадении файл удаляется.
 - `manual.json` — карточки со ссылкой на сайт, где установка выполняется вручную.
+
+Стартовый каталог собран с текущего ПК (44 winget-пакета, 2 GitHub-релиза и
+7 карточек) и разбит на категории: разработка, браузеры, аудио/видео, графика,
+игры, утилиты, система, сеть, драйверы и среды выполнения. Категория хранится
+в поле `category`, GUI группирует по ней списки.
 
 `software install` идёт через `winget install --id ... --accept-*`;
 `software upgrades` и `software install --all` обновляют/ставят всё
@@ -192,6 +208,17 @@ dotnet run --project src/WinHello.Cli -- maintenance dism
 `%LOCALAPPDATA%\WinHello\backups\configs\<timestamp>`. `configs backup`
 делает обратное — копирует текущее состояние системы в репозиторий, а
 `configs sync` дополнительно выполняет `git add -A`, `git commit` и `git push`.
+
+Курируемый набор сейчас снят с этого ПК: Windows Terminal, Flow Launcher, Git,
+ImageGlass, Audacity и Krita. Новые файлы добавляются кнопкой **«Добавить
+конфиг»** на странице «Конфиги» или командой:
+
+```powershell
+winhello configs add --source "$env:APPDATA\NewApp\config.json" `
+  --id newapp --target "%APPDATA%\NewApp\config.json" --strategy jsonMerge
+```
+
+Сервис копирует файл в `configs/<id>/` и дописывает запись в `manifest.json`.
 
 ## Интерфейс
 

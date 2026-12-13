@@ -49,7 +49,7 @@ internal static class ConfigsCommand
         var manifest = loader.LoadManifest(manifestPath);
 
         var validation = ConfigManifestValidator.Validate(manifest);
-        if (subcommand != "validate" && validation.Count > 0)
+        if (subcommand is not ("validate" or "add") && validation.Count > 0)
         {
             foreach (var error in validation)
             {
@@ -70,6 +70,7 @@ internal static class ConfigsCommand
             "backup" => await BackupAsync(
                 provider, manifest, configsRoot, profile,
                 CommandLine.HasFlag(options, "dry-run")),
+            "add" => Add(provider, manifestPath, configsRoot, options),
             "sync" => await SyncAsync(
                 provider,
                 manifest,
@@ -116,6 +117,52 @@ internal static class ConfigsCommand
         }
 
         return 1;
+    }
+
+    private static int Add(
+        IServiceProvider provider,
+        string manifestPath,
+        string configsRoot,
+        IReadOnlyDictionary<string, string?> options)
+    {
+        var source = CommandLine.GetValue(options, "source");
+        if (string.IsNullOrWhiteSpace(source))
+        {
+            Console.Error.WriteLine("Укажи файл для добавления: --source <путь к файлу>.");
+            return 2;
+        }
+
+        if (!Enum.TryParse<ConfigApplyStrategy>(
+                CommandLine.GetValue(options, "strategy") ?? "overwrite", ignoreCase: true, out var strategy))
+        {
+            Console.Error.WriteLine("Неизвестная стратегия. Используй overwrite, jsonMerge или textAppend.");
+            return 2;
+        }
+
+        var profile = CommandLine.ParseProfile(CommandLine.GetValue(options, "profile"));
+        var processes = (CommandLine.GetValue(options, "processes") ?? string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        var request = new ConfigCatalogAddRequest(
+            Path.GetFullPath(source),
+            CommandLine.GetValue(options, "target"),
+            CommandLine.GetValue(options, "id"),
+            strategy,
+            new[] { profile },
+            processes);
+
+        var service = provider.GetRequiredService<IConfigCatalogService>();
+        var result = service.Add(request, configsRoot, manifestPath);
+
+        if (!result.Succeeded)
+        {
+            Console.Error.WriteLine($"Не удалось добавить конфиг: {result.Error}");
+            return 1;
+        }
+
+        Console.WriteLine($"Добавлено: {result.Id}");
+        Console.WriteLine($"    {result.Source} -> {result.Target}");
+        return 0;
     }
 
     private static async Task<int> PlanAsync(
@@ -267,6 +314,9 @@ internal static class ConfigsCommand
         Console.WriteLine("  winhello configs plan     [--profile ...] [--root configs]");
         Console.WriteLine("  winhello configs apply    [--profile ...] [--root configs] [--dry-run]");
         Console.WriteLine("  winhello configs backup   [--profile ...] [--root configs] [--dry-run]");
+        Console.WriteLine("  winhello configs add      --source file [--target path] [--id id]");
+        Console.WriteLine("                            [--strategy overwrite|jsonMerge|textAppend]");
+        Console.WriteLine("                            [--profile ...] [--processes \"App1,App2\"] [--root configs]");
         Console.WriteLine("  winhello configs sync     [--profile ...] [--root configs] [--message text]");
     }
 }

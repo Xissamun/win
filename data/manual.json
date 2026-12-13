@@ -4,37 +4,59 @@
     {
       "id": "nvidia-driver",
       "name": "Драйвер NVIDIA",
+      "category": "drivers",
       "url": "https://www.nvidia.com/ru-ru/drivers/",
-      "notes": "Установить драйвер после Windows Update, если версия устарела.",
-      "detect": { "wingetId": "Nvidia.GeForceExperience" },
+      "notes": "Установить актуальный Game Ready / Studio драйвер. NVIDIA App ставится вместе с драйвером.",
+      "detect": { "path": "%ProgramFiles%\\NVIDIA Corporation\\NVIDIA App" },
       "tags": ["desktop"]
     },
     {
       "id": "amd-chipset",
-      "name": "Чипсет AMD",
+      "name": "AMD Chipset Software",
+      "category": "drivers",
       "url": "https://www.amd.com/ru/support/download/chipsets",
-      "notes": "Выбрать актуальный пакет для материнской платы.",
+      "notes": "Выбрать chipset для материнской платы; Windows Update часто ставит старую версию.",
       "tags": ["desktop"]
     },
     {
-      "id": "intel-driver-support",
-      "name": "Intel Driver & Support Assistant",
-      "url": "https://www.intel.ru/content/www/ru/ru/support/intel-driver-support-assistant.html",
-      "tags": ["common"]
-    },
-    {
-      "id": "asus-armoury",
-      "name": "ASUS Armoury Crate",
-      "url": "https://www.asus.com/ru/support/faq/1043789/",
-      "notes": "Только для материнских плат ASUS.",
+      "id": "asus-atk-hub",
+      "name": "ASUS ATK HUB",
+      "category": "drivers",
+      "url": "https://www.asus.com/support/download-center/",
+      "notes": "ПО для клавиатур и периферии ASUS. Найти модель устройства в центре загрузок.",
       "tags": ["desktop"]
     },
     {
-      "id": "lenovo-vantage",
-      "name": "Lenovo Vantage",
-      "url": "https://www.lenovo.com/ru/ru/lenovo-vantage/",
-      "notes": "Обновления BIOS и драйверов для ноутбуков Lenovo.",
-      "tags": ["laptop"]
+      "id": "realtek-ethernet",
+      "name": "Realtek Ethernet Driver",
+      "category": "drivers",
+      "url": "https://www.realtek.com/Download/List?cate_id=584",
+      "notes": "Ставить только если Windows Update не подобрал драйвер сетевой карты.",
+      "tags": ["desktop"]
+    },
+    {
+      "id": "equalizer-apo",
+      "name": "Equalizer APO",
+      "category": "media",
+      "url": "https://sourceforge.net/projects/equalizerapo/",
+      "notes": "Требуется перезагрузка после установки; несовместим с некоторыми виртуальными аудиоустройствами.",
+      "tags": ["desktop"]
+    },
+    {
+      "id": "wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "category": "gaming",
+      "url": "https://store.steampowered.com/app/431960/Wallpaper_Engine/",
+      "notes": "Платная программа в Steam; библиотека обоев хранится в подписках Steam.",
+      "tags": ["desktop"]
+    },
+    {
+      "id": "steam-library",
+      "name": "Steam-библиотека",
+      "category": "gaming",
+      "url": "https://store.steampowered.com/account/",
+      "notes": "Игры переустанавливаются через Steam после входа в аккаунт.",
+      "tags": ["desktop"]
     }
   ]
 }

@@ -25,6 +25,11 @@ public static class SoftwareValidator
             {
                 errors.Add($"winget: package '{package.Id}' has unsupported scope '{package.Scope}'.");
             }
+
+            if (!SoftwareCategories.IsKnown(package.Category))
+            {
+                errors.Add($"winget: package '{package.Id}' has unknown category '{package.Category}'.");
+            }
         }
 
         return errors;
@@ -64,6 +69,11 @@ public static class SoftwareValidator
             {
                 errors.Add($"github: '{package.Id}' sha256 must contain 64 hex characters.");
             }
+
+            if (!SoftwareCategories.IsKnown(package.Category))
+            {
+                errors.Add($"github: '{package.Id}' has unknown category '{package.Category}'.");
+            }
         }
 
         return errors;
@@ -89,6 +99,11 @@ public static class SoftwareValidator
                 (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
             {
                 errors.Add($"manual: '{item.Id}' url must be an absolute HTTP(S) URL.");
+            }
+
+            if (!SoftwareCategories.IsKnown(item.Category))
+            {
+                errors.Add($"manual: '{item.Id}' has unknown category '{item.Category}'.");
             }
         }
 

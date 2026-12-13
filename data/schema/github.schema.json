@@ -20,6 +20,7 @@
       "properties": {
         "id": { "type": "string" },
         "name": { "type": "string" },
+        "category": { "$ref": "#/definitions/category" },
         "repo": { "type": "string", "pattern": "^[^/]+/[^/]+$" },
         "assetPattern": {
           "type": "string",
@@ -38,6 +39,14 @@
           "uniqueItems": true
         }
       }
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "development", "browsers", "communication", "media", "graphics",
+        "gaming", "utilities", "system", "security", "drivers",
+        "runtimes", "office", "network", "other"
+      ]
     }
   }
 }

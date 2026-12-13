@@ -34,7 +34,9 @@ param(
     [string]$SourcePath,
     [string]$ExpectedSha256,
     [switch]$AllowUnsigned,
-    [switch]$SkipLaunch
+    [switch]$SkipLaunch,
+    [ValidateRange(30, 86400)][int]$NetworkTimeoutSeconds = 600,
+    [ValidateRange(2, 300)][int]$NetworkPollSeconds = 10
 )
 
 $ErrorActionPreference = 'Stop'
@@ -72,6 +74,38 @@ function Get-LatestRelease {
     return Invoke-RestMethod -Uri $uri -UseBasicParsing -Headers @{
         'User-Agent' = 'WinHello-Bootstrap'
         'Accept'     = 'application/vnd.github+json'
+    }
+}
+
+function Wait-ForInternet {
+    param(
+        [Parameter(Mandatory = $true)][int]$TimeoutSeconds,
+        [Parameter(Mandatory = $true)][int]$PollSeconds
+    )
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    $attempt = 0
+
+    while ($true) {
+        $attempt++
+        try {
+            $response = Invoke-WebRequest -Uri 'https://api.github.com/zen' -UseBasicParsing `
+                -TimeoutSec 15 -Headers @{ 'User-Agent' = 'WinHello-Bootstrap' }
+            if ($response.StatusCode -eq 200) {
+                Write-Log "Интернет доступен (попытка $attempt)."
+                return
+            }
+        }
+        catch {
+            # Сеть ещё не готова — ждём следующий интервал.
+        }
+
+        if ((Get-Date) -ge $deadline) {
+            throw "Интернет не появился за $TimeoutSeconds секунд. Проверь кабель, Wi-Fi и прокси."
+        }
+
+        Write-Log "Ожидание интернета: попытка $attempt не удалась, повтор через $PollSeconds с." 'WARN'
+        Start-Sleep -Seconds $PollSeconds
     }
 }
 
@@ -135,6 +169,9 @@ try {
         Copy-Item -LiteralPath $sourceFile -Destination $temporaryFile -Force
     }
     else {
+        Write-Log 'Ожидание появления интернета перед загрузкой релиза.'
+        Wait-ForInternet -TimeoutSeconds $NetworkTimeoutSeconds -PollSeconds $NetworkPollSeconds
+
         $release = Get-LatestRelease
         $asset = $release.assets | Where-Object { $_.name -eq $AssetName } | Select-Object -First 1
         if ($null -eq $asset) {

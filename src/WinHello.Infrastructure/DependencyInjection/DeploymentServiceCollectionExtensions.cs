@@ -24,6 +24,7 @@ public static class DeploymentServiceCollectionExtensions
 
         services.AddSingleton<IConfigDeploymentService, ConfigDeploymentService>();
         services.AddSingleton<IConfigBackupService, ConfigBackupService>();
+        services.AddSingleton<IConfigCatalogService, ConfigCatalogService>();
         services.AddSingleton<IGitService, GitService>();
 
         services.AddSingleton<ISoftwareService, WingetService>();

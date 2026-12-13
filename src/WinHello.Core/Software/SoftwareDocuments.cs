@@ -30,6 +30,9 @@ public sealed class WingetPackage
 
     public string? Name { get; init; }
 
+    /// <summary>Stable category key, for example <c>development</c> or <c>gaming</c>.</summary>
+    public string? Category { get; init; }
+
     public string Source { get; init; } = "winget";
 
     public string? Scope { get; init; }
@@ -68,6 +71,9 @@ public sealed class GithubPackage
 
     public string? Name { get; init; }
 
+    /// <summary>Stable category key used by the UI grouping.</summary>
+    public string? Category { get; init; }
+
     /// <summary>Repository in <c>owner/name</c> form.</summary>
     public required string Repo { get; init; }
 
@@ -104,6 +110,9 @@ public sealed class ManualItem
     public required string Id { get; init; }
 
     public required string Name { get; init; }
+
+    /// <summary>Stable category key used by the UI grouping.</summary>
+    public string? Category { get; init; }
 
     public required string Url { get; init; }
 

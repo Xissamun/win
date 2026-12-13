@@ -46,4 +46,17 @@ public sealed class TweaksDataTests
         Assert.Contains(document.Tweaks, tweak => tweak.Tags.Contains(DeviceProfile.Desktop));
         Assert.Contains(document.Tweaks, tweak => tweak.Tags.Contains(DeviceProfile.Laptop));
     }
+
+    [Fact]
+    public void Bundled_Tweaks_Do_Not_Touch_Clipboard()
+    {
+        var document = new TweaksLoader().Load(DataFile);
+
+        Assert.DoesNotContain(
+            document.Tweaks,
+            tweak =>
+                tweak.Id.Contains("clipboard", StringComparison.OrdinalIgnoreCase) ||
+                tweak.Registry.Contains("clipboard", StringComparison.OrdinalIgnoreCase) ||
+                (tweak.Value?.Contains("clipboard", StringComparison.OrdinalIgnoreCase) ?? false));
+    }
 }

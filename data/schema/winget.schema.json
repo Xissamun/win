@@ -16,6 +16,7 @@
         "properties": {
           "id": { "type": "string", "minLength": 1, "description": "Exact winget package identifier." },
           "name": { "type": "string" },
+          "category": { "$ref": "#/definitions/category" },
           "source": { "type": "string", "default": "winget" },
           "scope": { "type": "string", "enum": ["machine", "user"] },
           "optional": { "type": "boolean", "default": false },
@@ -26,6 +27,16 @@
           }
         }
       }
+    }
+  },
+  "definitions": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "development", "browsers", "communication", "media", "graphics",
+        "gaming", "utilities", "system", "security", "drivers",
+        "runtimes", "office", "network", "other"
+      ]
     }
   }
 }

@@ -36,6 +36,7 @@ internal static class HelpCommand
         Console.WriteLine("  configs plan      [--profile ...] [--root configs]");
         Console.WriteLine("  configs apply     [--profile ...] [--root configs] [--dry-run]");
         Console.WriteLine("  configs backup    [--profile ...] [--root configs] [--dry-run]");
+        Console.WriteLine("  configs add       --source file [--target path] [--id id] [--strategy ...]");
         Console.WriteLine("  configs sync      [--profile ...] [--root configs] [--message text]");
         Console.WriteLine();
         Console.WriteLine("Git:");

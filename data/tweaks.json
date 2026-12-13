@@ -6,7 +6,9 @@
       "name": "Отключить телеметрию Windows",
       "description": "Устанавливает политику AllowTelemetry=0 (Security) для минимального сбора диагностических данных.",
       "category": "telemetry",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
       "value": "AllowTelemetry",
       "type": "dword",
@@ -19,7 +21,9 @@
       "name": "Отключить рекламный идентификатор",
       "description": "Запрещает приложениям использовать рекламный идентификатор устройства.",
       "category": "privacy",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
       "value": "Enabled",
       "type": "dword",
@@ -32,7 +36,9 @@
       "name": "Отключить журнал действий",
       "description": "Отключает сбор и отображение журнала активности Windows.",
       "category": "privacy",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
       "value": "EnableActivityFeed",
       "type": "dword",
@@ -45,7 +51,9 @@
       "name": "Не публиковать действия пользователя",
       "description": "Запрещает публикацию локальных действий в облако.",
       "category": "privacy",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
       "value": "PublishUserActivities",
       "type": "dword",
@@ -58,7 +66,9 @@
       "name": "Не загружать действия пользователя",
       "description": "Запрещает загрузку журнала действий на серверы Microsoft.",
       "category": "privacy",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
       "value": "UploadUserActivities",
       "type": "dword",
@@ -71,7 +81,9 @@
       "name": "Показывать расширения файлов",
       "description": "Делает расширения файлов видимыми в Проводнике.",
       "category": "interface",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
       "value": "HideFileExt",
       "type": "dword",
@@ -84,7 +96,9 @@
       "name": "Показывать скрытые файлы",
       "description": "Включает отображение скрытых файлов и папок.",
       "category": "interface",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
       "value": "Hidden",
       "type": "dword",
@@ -97,7 +111,9 @@
       "name": "Тёмная тема приложений",
       "description": "Включает тёмное оформление приложений.",
       "category": "interface",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
       "value": "AppsUseLightTheme",
       "type": "dword",
@@ -110,7 +126,9 @@
       "name": "Тёмная тема системы",
       "description": "Включает тёмное оформление системных элементов.",
       "category": "interface",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
       "value": "SystemUsesLightTheme",
       "type": "dword",
@@ -123,7 +141,9 @@
       "name": "Выровнять панель задач по левому краю",
       "description": "Возвращает классическое левое выравнивание кнопок панели задач.",
       "category": "interface",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
       "value": "TaskbarAl",
       "type": "dword",
@@ -136,7 +156,9 @@
       "name": "Отключить виджеты",
       "description": "Скрывает панель виджетов и запрещает их загрузку.",
       "category": "interface",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Dsh",
       "value": "AllowNewsAndInterests",
       "type": "dword",
@@ -149,7 +171,9 @@
       "name": "Отключить веб-поиск в меню Пуск",
       "description": "Убирает веб-результаты и подсказки из поиска меню Пуск.",
       "category": "interface",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
       "value": "DisableSearchBoxSuggestions",
       "type": "dword",
@@ -162,7 +186,9 @@
       "name": "Отключить Game DVR",
       "description": "Отключает фоновую запись игр и связанные оверлеи.",
       "category": "gaming",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKCU\\System\\GameConfigStore",
       "value": "GameDVR_Enabled",
       "type": "dword",
@@ -175,7 +201,9 @@
       "name": "Запретить Game DVR политикой",
       "description": "Отключает Game DVR на уровне политики для всех пользователей.",
       "category": "gaming",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
       "value": "AllowGameDVR",
       "type": "dword",
@@ -188,7 +216,9 @@
       "name": "Отключить быстрый запуск",
       "description": "Отключает гибридную загрузку (fast startup). Требует перезагрузки.",
       "category": "system",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
       "value": "HiberbootEnabled",
       "type": "dword",
@@ -202,7 +232,9 @@
       "name": "Отключить рекламный контент Windows",
       "description": "Убирает рекомендованный и рекламный контент из интерфейса Windows.",
       "category": "system",
-      "tags": ["common"],
+      "tags": [
+        "common"
+      ],
       "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
       "value": "DisableWindowsConsumerFeatures",
       "type": "dword",
@@ -215,7 +247,9 @@
       "name": "Отключить гибернацию",
       "description": "Отключает гибернацию на настольных ПК. Требует перезагрузки.",
       "category": "power",
-      "tags": ["desktop"],
+      "tags": [
+        "desktop"
+      ],
       "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\Power",
       "value": "HibernateEnabled",
       "type": "dword",
@@ -229,12 +263,1221 @@
       "name": "Отключить троттлинг питания",
       "description": "Отключает Power Throttling для стабильной производительности ноутбука.",
       "category": "power",
-      "tags": ["laptop"],
+      "tags": [
+        "laptop"
+      ],
       "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
       "value": "PowerThrottlingOff",
       "type": "dword",
       "data": 1,
       "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-disable-tailored-experiences",
+      "name": "Отключить адаптивные рекомендации",
+      "description": "Запрещает использовать диагностические данные для персонализированных советов.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+      "value": "TailoredExperiencesWithDiagnosticDataEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-disable-feedback-requests",
+      "name": "Не запрашивать отзывы",
+      "description": "Отключает периодические запросы Windows о качестве работы.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Siuf\\Rules",
+      "value": "NumberOfSIUFInPeriod",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": null,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-disable-feedback-notifications",
+      "name": "Отключить уведомления об отзывах",
+      "description": "Запрещает показ уведомлений с просьбой оставить отзыв.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "value": "DoNotShowFeedbackNotifications",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-disable-online-speech",
+      "name": "Отключить онлайн-распознавание речи",
+      "description": "Запрещает отправлять голосовые данные в облако Microsoft.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+      "value": "HasAccepted",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-restrict-inking",
+      "name": "Не собирать данные рукописного ввода",
+      "description": "Ограничивает сбор образцов рукописного ввода.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\InputPersonalization",
+      "value": "RestrictImplicitInkCollection",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-restrict-typing",
+      "name": "Не собирать данные клавиатуры",
+      "description": "Ограничивает сбор образцов ввода с клавиатуры.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\InputPersonalization",
+      "value": "RestrictImplicitTextCollection",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-disable-contact-harvesting",
+      "name": "Не собирать контакты",
+      "description": "Запрещает сбор контактов для персонализации ввода.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+      "value": "HarvestContacts",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-reject-personalization",
+      "name": "Отклонить политику персонализации",
+      "description": "Отзывает согласие на использование персональных данных.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Personalization\\Settings",
+      "value": "AcceptedPrivacyPolicy",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-disable-app-launch-tracking",
+      "name": "Не отслеживать запуск программ",
+      "description": "Отключает учёт запусков приложений для меню Пуск.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "Start_TrackProgs",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-disable-start-documents",
+      "name": "Не отслеживать открытые документы",
+      "description": "Отключает учёт недавних документов для меню Пуск.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "Start_TrackDocs",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "telemetry-disable-ceip",
+      "name": "Отключить программу улучшения качества",
+      "description": "Отключает Windows Customer Experience Improvement Program.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows",
+      "value": "CEIPEnable",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-disable-error-reporting",
+      "name": "Отключить отчёты об ошибках",
+      "description": "Запрещает Windows Error Reporting отправлять данные.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+      "value": "Disabled",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-disable-error-report-upload",
+      "name": "Не отправлять дополнительные данные об ошибках",
+      "description": "Запрещает прикладывать к отчётам дополнительные файлы.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+      "value": "DontSendAdditionalData",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-disable-device-name",
+      "name": "Скрыть имя устройства в диагностике",
+      "description": "Исключает имя компьютера из диагностических данных.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "value": "AllowDeviceNameInDiagnosticData",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-disable-delivery-optimization",
+      "name": "Отключить раздачу обновлений",
+      "description": "Запрещает использовать интернет-канал для раздачи обновлений другим ПК.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+      "value": "DODownloadMode",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-disable-advertising-id-policy",
+      "name": "Запретить рекламный идентификатор политикой",
+      "description": "Полностью отключает рекламный идентификатор на уровне политики.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo",
+      "value": "DisabledByGroupPolicy",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "telemetry-allow-telemetry-legacy",
+      "name": "Телеметрия: минимальный уровень (старый ключ)",
+      "description": "Дублирует политику телеметрии в ключе CurrentVersion\\Policies\\DataCollection.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+      "value": "AllowTelemetry",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "privacy-disable-location",
+      "name": "Отключить доступ к геолокации",
+      "description": "Запрещает приложениям использовать службу определения местоположения.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+      "value": "Value",
+      "type": "string",
+      "data": "Deny",
+      "defaultValue": "Allow",
+      "requiresAdmin": false
+    },
+    {
+      "id": "privacy-disable-location-sensor",
+      "name": "Отключить датчик местоположения",
+      "description": "Отключает системный датчик геолокации.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+      "value": "SensorPermissionState",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "privacy-disable-maps-update",
+      "name": "Не обновлять карты автоматически",
+      "description": "Запрещает автоматическую загрузку обновлений карт.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\Maps",
+      "value": "AutoUpdateEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "privacy-disable-cortana",
+      "name": "Отключить Cortana",
+      "description": "Запрещает работу Cortana и связанных голосовых функций.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+      "value": "AllowCortana",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "privacy-disable-web-search-policy",
+      "name": "Отключить веб-поиск политикой",
+      "description": "Запрещает поиск в интернете из меню Пуск для всех пользователей.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+      "value": "DisableWebSearch",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "privacy-disable-connected-search",
+      "name": "Не использовать интернет в поиске",
+      "description": "Отключает подключение поиска Windows к сети.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+      "value": "ConnectedSearchUseWeb",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "privacy-disable-app-diagnostics",
+      "name": "Отключить диагностику приложений",
+      "description": "Запрещает приложениям получать диагностические данные о других приложениях.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics",
+      "value": "Value",
+      "type": "string",
+      "data": "Deny",
+      "defaultValue": "Allow",
+      "requiresAdmin": false
+    },
+    {
+      "id": "privacy-disable-sync-notifications",
+      "name": "Не показывать рекламу синхронизации",
+      "description": "Отключает уведомления OneDrive и других провайдеров синхронизации в Проводнике.",
+      "category": "privacy",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "ShowSyncProviderNotifications",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-start-recommendations",
+      "name": "Убрать рекомендации в меню Пуск",
+      "description": "Скрывает блок рекомендованных приложений и файлов.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "Start_IrisRecommendations",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-hide-recommended-section",
+      "name": "Скрыть рекомендованное политикой",
+      "description": "Скрывает рекомендации в меню Пуск для всех пользователей.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+      "value": "HideRecommendedSection",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "interface-disable-tips",
+      "name": "Отключить советы Windows",
+      "description": "Убирает всплывающие подсказки и советы в интерфейсе.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "SubscribedContent-338389Enabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-suggestions",
+      "name": "Отключить предложения в меню Пуск",
+      "description": "Убирает предлагаемые приложения и контент.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "SubscribedContent-338388Enabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-settings-suggestions",
+      "name": "Отключить предложения в Параметрах",
+      "description": "Убирает рекомендованные настройки и приложения на странице Параметров.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "SystemPaneSuggestionsEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-silent-app-install",
+      "name": "Не устанавливать приложения автоматически",
+      "description": "Запрещает тихую установку предложенных приложений.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "SilentInstalledAppsEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-preinstalled-apps",
+      "name": "Не предлагать предустановленные приложения",
+      "description": "Отключает автоматическую установку предустановленных приложений.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "PreInstalledAppsEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-oem-apps",
+      "name": "Не устанавливать приложения производителя",
+      "description": "Запрещает автоматическую установку приложений OEM.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "OemPreInstalledAppsEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-soft-landing",
+      "name": "Отключить экран первого знакомства",
+      "description": "Убирает подсказки после обновления Windows.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "SoftLandingEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-lock-screen-spotlight",
+      "name": "Отключить Spotlight на экране блокировки",
+      "description": "Заменяет рекламные изображения экрана блокировки.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "SubscribedContent-338387Enabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-lock-screen-overlay",
+      "name": "Убрать подсказки на экране блокировки",
+      "description": "Отключает вращающиеся подсказки и рекламу на экране блокировки.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+      "value": "RotatingLockScreenOverlayEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-lock-screen",
+      "name": "Пропускать экран блокировки",
+      "description": "Переходит сразу к экрану входа после загрузки и пробуждения.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+      "value": "NoLockScreen",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "interface-disable-task-view",
+      "name": "Скрыть кнопку представления задач",
+      "description": "Убирает кнопку Task View с панели задач.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "ShowTaskViewButton",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-chat-icon",
+      "name": "Скрыть кнопку чата",
+      "description": "Убирает кнопку Chat/Teams с панели задач.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "TaskbarMn",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-copilot-user",
+      "name": "Отключить Copilot для пользователя",
+      "description": "Скрывает и отключает Windows Copilot в текущем профиле.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+      "value": "TurnOffWindowsCopilot",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-copilot-policy",
+      "name": "Отключить Copilot политикой",
+      "description": "Запрещает Windows Copilot для всех пользователей.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+      "value": "TurnOffWindowsCopilot",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "interface-hide-settings-home",
+      "name": "Убрать главную страницу Параметров",
+      "description": "Открывает Параметры сразу на системной странице.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "value": "SettingsPageVisibility",
+      "type": "string",
+      "data": "hide:home",
+      "defaultValue": null,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-numlock-on-startup",
+      "name": "Включать Num Lock при старте",
+      "description": "Активирует Num Lock при входе в систему.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Control Panel\\Keyboard",
+      "value": "InitialKeyboardIndicators",
+      "type": "string",
+      "data": "2",
+      "defaultValue": "0",
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-disable-mouse-acceleration",
+      "name": "Отключить ускорение мыши",
+      "description": "Делает движение курсора линейным, без ускорения.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Control Panel\\Mouse",
+      "value": "MouseSpeed",
+      "type": "string",
+      "data": "0",
+      "defaultValue": "1",
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-verbose-logon",
+      "name": "Подробные сообщения при входе",
+      "description": "Показывает этапы запуска и завершения работы.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "value": "VerboseStatus",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "interface-verbose-bsod",
+      "name": "Подробный синий экран",
+      "description": "Показывает технические коды и убирает смайлик на BSOD.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "value": "DisableEmoticon",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "interface-end-task-taskbar",
+      "name": "Завершение задачи из панели задач",
+      "description": "Добавляет «Завершить задачу» в контекстное меню панели задач.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+      "value": "TaskbarEndTask",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": null,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-open-this-pc",
+      "name": "Открывать «Этот компьютер»",
+      "description": "Проводник запускается с раздела «Этот компьютер» вместо «Главная».",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "LaunchTo",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": null,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-scrollbars-visible",
+      "name": "Всегда показывать полосы прокрутки",
+      "description": "Отключает автоматическое скрытие полос прокрутки.",
+      "category": "interface",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Control Panel\\Accessibility",
+      "value": "DynamicScrollbars",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-show-battery-percentage",
+      "name": "Показывать процент батареи",
+      "description": "Добавляет числовой процент рядом со значком батареи.",
+      "category": "interface",
+      "tags": [
+        "laptop"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "value": "IsBatteryPercentageEnabled",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": null,
+      "requiresAdmin": false
+    },
+    {
+      "id": "interface-hide-hibernate-option",
+      "name": "Убрать гибернацию из меню питания",
+      "description": "Скрывает пункт «Гибернация» в меню завершения работы.",
+      "category": "interface",
+      "tags": [
+        "desktop"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings",
+      "value": "ShowHibernateOption",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "system-enable-long-paths",
+      "name": "Включить длинные пути",
+      "description": "Разрешает пути длиннее 260 символов.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+      "value": "LongPathsEnabled",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "system-disable-wpbt",
+      "name": "Запретить выполнение WPBT",
+      "description": "Блокирует запуск программ производителя из Windows Platform Binary Table.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+      "value": "DisableWpbtExecution",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "system-block-device-companion-apps",
+      "name": "Блокировать приложения из метаданных устройств",
+      "description": "Запрещает автоматическую установку ПО при подключении устройств.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+      "value": "PreventDeviceMetadataFromNetwork",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "system-disable-background-apps",
+      "name": "Отключить фоновые приложения",
+      "description": "Запрещает приложениям Магазина работать в фоне.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+      "value": "GlobalUserDisabled",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": false
+    },
+    {
+      "id": "system-disable-storage-sense",
+      "name": "Отключить автоматическую очистку",
+      "description": "Выключает Storage Sense и автоматическое удаление файлов.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+      "value": "01",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "system-enable-utc-time",
+      "name": "Хранить время в UTC",
+      "description": "Помогает при двойной загрузке с Linux; Windows показывает местное время.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+      "value": "RealTimeIsUniversal",
+      "type": "qword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "system-disable-autorun",
+      "name": "Отключить автозапуск с носителей",
+      "description": "Запрещает автозапуск программ с USB и оптических дисков.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "value": "NoDriveTypeAutoRun",
+      "type": "dword",
+      "data": 255,
+      "defaultValue": null,
+      "requiresAdmin": true
+    },
+    {
+      "id": "system-disable-remote-assistance",
+      "name": "Отключить удалённый помощник",
+      "description": "Запрещает приглашения и подключения удалённого помощника.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+      "value": "fAllowToGetHelp",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "system-disable-menu-animation",
+      "name": "Отключить анимацию меню",
+      "description": "Ускоряет появление меню за счёт отключения анимации.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Control Panel\\Desktop",
+      "value": "MenuShowDelay",
+      "type": "string",
+      "data": "200",
+      "defaultValue": "400",
+      "requiresAdmin": false
+    },
+    {
+      "id": "service-disable-diagtrack",
+      "name": "Отключить службу телеметрии",
+      "description": "Останавливает DiagTrack (Connected User Experiences and Telemetry) через Start=4. Нужна перезагрузка.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack",
+      "value": "Start",
+      "type": "dword",
+      "data": 4,
+      "defaultValue": 2,
+      "requiresAdmin": true,
+      "requiresRestart": true
+    },
+    {
+      "id": "service-disable-dmwappushservice",
+      "name": "Отключить службу WAP Push",
+      "description": "Отключает dmwappushservice, используемую для передачи данных устройств.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Services\\dmwappushservice",
+      "value": "Start",
+      "type": "dword",
+      "data": 4,
+      "defaultValue": 3,
+      "requiresAdmin": true,
+      "requiresRestart": true
+    },
+    {
+      "id": "service-disable-error-reporting",
+      "name": "Отключить службу отчётов об ошибках",
+      "description": "Отключает WerSvc и фоновую обработку отчётов.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Services\\WerSvc",
+      "value": "Start",
+      "type": "dword",
+      "data": 4,
+      "defaultValue": 3,
+      "requiresAdmin": true,
+      "requiresRestart": true
+    },
+    {
+      "id": "service-disable-wmp-network-sharing",
+      "name": "Отключить общий доступ к медиа",
+      "description": "Отключает WMPNetworkSvc (Windows Media Player Network Sharing).",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Services\\WMPNetworkSvc",
+      "value": "Start",
+      "type": "dword",
+      "data": 4,
+      "defaultValue": 3,
+      "requiresAdmin": true,
+      "requiresRestart": true
+    },
+    {
+      "id": "service-disable-maps-broker",
+      "name": "Отключить службу карт",
+      "description": "Отключает MapsBroker, загружающий карты в фоне.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Services\\MapsBroker",
+      "value": "Start",
+      "type": "dword",
+      "data": 4,
+      "defaultValue": 3,
+      "requiresAdmin": true,
+      "requiresRestart": true
+    },
+    {
+      "id": "service-disable-location-service",
+      "name": "Отключить службу геолокации",
+      "description": "Отключает lfsvc (Geolocation Service).",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Services\\lfsvc",
+      "value": "Start",
+      "type": "dword",
+      "data": 4,
+      "defaultValue": 3,
+      "requiresAdmin": true,
+      "requiresRestart": true
+    },
+    {
+      "id": "service-disable-retail-demo",
+      "name": "Отключить демонстрационный режим",
+      "description": "Отключает RetailDemo, используемую в демонстрационных устройствах.",
+      "category": "system",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SYSTEM\\CurrentControlSet\\Services\\RetailDemo",
+      "value": "Start",
+      "type": "dword",
+      "data": 4,
+      "defaultValue": 3,
+      "requiresAdmin": true,
+      "requiresRestart": true
+    },
+    {
+      "id": "gaming-disable-app-capture",
+      "name": "Отключить запись приложений",
+      "description": "Запрещает Game DVR записывать приложения в фоне.",
+      "category": "gaming",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+      "value": "AppCaptureEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "gaming-disable-historical-capture",
+      "name": "Отключить фоновую историю записи",
+      "description": "Убирает постоянную фоновую запись игрового процесса.",
+      "category": "gaming",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+      "value": "HistoricalCaptureEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": false
+    },
+    {
+      "id": "edge-disable-first-run",
+      "name": "Edge: пропустить первое знакомство",
+      "description": "Отключает экран первого запуска и импорт данных.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "HideFirstRunExperience",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-recommendations",
+      "name": "Edge: отключить рекомендации",
+      "description": "Убирает рекомендованный контент и подсказки.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "ShowRecommendationsEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-shopping-assistant",
+      "name": "Edge: отключить помощника покупок",
+      "description": "Убирает сравнение цен и покупки.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "EdgeShoppingAssistantEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-collections",
+      "name": "Edge: отключить коллекции",
+      "description": "Убирает функцию «Коллекции».",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "EdgeCollectionsEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-enable-do-not-track",
+      "name": "Edge: включить Do Not Track",
+      "description": "Отправляет сайтам запрос об отказе от отслеживания.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "ConfigureDoNotTrack",
+      "type": "dword",
+      "data": 1,
+      "defaultValue": 0,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-feedback",
+      "name": "Edge: отключить отзывы",
+      "description": "Запрещает отправку отзывов из браузера.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "UserFeedbackAllowed",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-diagnostic-data",
+      "name": "Edge: отключить диагностику",
+      "description": "Запрещает отправку диагностических данных браузера.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "DiagnosticData",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-widgets",
+      "name": "Edge: отключить виджеты",
+      "description": "Убирает виджеты и новостную ленту.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "WebWidgetAllowed",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-rewards",
+      "name": "Edge: отключить Microsoft Rewards",
+      "description": "Скрывает значки и предложения Rewards.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "ShowMicrosoftRewards",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-alt-error-pages",
+      "name": "Edge: не подменять страницы ошибок",
+      "description": "Запрещает отправлять адреса недоступных страниц в Microsoft.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "value": "AlternateErrorPagesEnabled",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
+      "requiresAdmin": true
+    },
+    {
+      "id": "edge-disable-desktop-shortcut",
+      "name": "Edge: не создавать ярлык на рабочем столе",
+      "description": "Отключает автоматическое создание ярлыка Edge.",
+      "category": "telemetry",
+      "tags": [
+        "common"
+      ],
+      "registry": "HKLM64\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate",
+      "value": "CreateDesktopShortcutDefault",
+      "type": "dword",
+      "data": 0,
+      "defaultValue": 1,
       "requiresAdmin": true
     }
   ]

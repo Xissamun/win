@@ -14,8 +14,10 @@ public sealed class SoftwareDataTests
         var document = new DeploymentDataLoader().LoadWinget(DataFile("winget.json"));
 
         Assert.Empty(SoftwareValidator.Validate(document));
-        Assert.Equal(16, document.Packages.Count);
+        Assert.True(document.Packages.Count >= 40);
         Assert.Contains(document.Packages, package => package.Id == "Microsoft.PowerShell");
+        Assert.All(document.Packages, package => Assert.False(string.IsNullOrWhiteSpace(package.Category)));
+        Assert.Contains(document.Packages, package => package.Category == SoftwareCategories.Development);
     }
 
     [Fact]
@@ -24,8 +26,9 @@ public sealed class SoftwareDataTests
         var document = new DeploymentDataLoader().LoadGithub(DataFile("github.json"));
 
         Assert.Empty(SoftwareValidator.Validate(document));
-        Assert.Equal(3, document.Packages.Count);
+        Assert.Equal(2, document.Packages.Count);
         Assert.All(document.Packages, package => Assert.Contains('/', package.Repo));
+        Assert.All(document.Packages, package => Assert.False(string.IsNullOrWhiteSpace(package.Category)));
     }
 
     [Fact]
@@ -35,6 +38,7 @@ public sealed class SoftwareDataTests
 
         Assert.Empty(SoftwareValidator.Validate(document));
         Assert.Contains(document.Items, item => item.Id == "nvidia-driver");
+        Assert.All(document.Items, item => Assert.False(string.IsNullOrWhiteSpace(item.Category)));
     }
 
     [Fact]
@@ -43,7 +47,8 @@ public sealed class SoftwareDataTests
         var manifest = new DeploymentDataLoader().LoadManifest(DataFile("manifest.json"));
 
         Assert.Empty(Core.Deployment.ConfigManifestValidator.Validate(manifest));
-        Assert.Contains(manifest.Files, entry => entry.Id == "vscode-settings");
+        Assert.Contains(manifest.Files, entry => entry.Id == "windows-terminal-settings");
+        Assert.Contains(manifest.Files, entry => entry.Source == "krita/kritarc");
     }
 
     [Fact]

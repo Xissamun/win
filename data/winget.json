@@ -1,21 +1,57 @@
 {
   "schemaVersion": 1,
   "packages": [
-    { "id": "Microsoft.PowerShell", "name": "PowerShell 7", "scope": "machine", "tags": ["common"] },
-    { "id": "Microsoft.WindowsTerminal", "name": "Windows Terminal", "scope": "machine", "tags": ["common"] },
-    { "id": "Microsoft.VisualStudioCode", "name": "Visual Studio Code", "scope": "user", "tags": ["common"] },
-    { "id": "Git.Git", "name": "Git", "scope": "machine", "tags": ["common"] },
-    { "id": "7zip.7zip", "name": "7-Zip", "scope": "machine", "tags": ["common"] },
-    { "id": "Notepad++.Notepad++", "name": "Notepad++", "scope": "machine", "tags": ["common"] },
-    { "id": "Bitwarden.Bitwarden", "name": "Bitwarden", "scope": "user", "tags": ["common"] },
-    { "id": "Mozilla.Firefox", "name": "Firefox", "scope": "machine", "tags": ["common"] },
-    { "id": "Google.Chrome", "name": "Google Chrome", "scope": "machine", "tags": ["common"] },
-    { "id": "Telegram.TelegramDesktop", "name": "Telegram", "scope": "user", "tags": ["common"] },
-    { "id": "Discord.Discord", "name": "Discord", "scope": "user", "tags": ["common"] },
-    { "id": "Spotify.Spotify", "name": "Spotify", "scope": "user", "tags": ["common"] },
-    { "id": "Microsoft.PowerToys", "name": "PowerToys", "scope": "machine", "tags": ["desktop"] },
-    { "id": "Valve.Steam", "name": "Steam", "scope": "machine", "tags": ["desktop"] },
-    { "id": "Vivaldi.Vivaldi", "name": "Vivaldi", "scope": "user", "tags": ["desktop"] },
-    { "id": "RustDesk.RustDesk", "name": "RustDesk", "scope": "machine", "optional": true, "tags": ["common"] }
+    { "id": "Microsoft.VisualStudioCode", "name": "Visual Studio Code", "category": "development", "scope": "user", "tags": ["common"] },
+    { "id": "Microsoft.VisualStudio.Community", "name": "Visual Studio Community 2026", "category": "development", "scope": "machine", "tags": ["desktop"] },
+    { "id": "Git.Git", "name": "Git", "category": "development", "scope": "machine", "tags": ["common"] },
+    { "id": "Python.Python.3.12", "name": "Python 3.12", "category": "development", "scope": "machine", "tags": ["common"] },
+    { "id": "Python.Launcher", "name": "Python Launcher", "category": "development", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.PowerShell", "name": "PowerShell 7", "category": "development", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.WindowsTerminal", "name": "Windows Terminal", "category": "development", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.DotNet.SDK.10", "name": ".NET SDK 10", "category": "development", "scope": "machine", "tags": ["common"] },
+    { "id": "Anomaly.OpenCode.Desktop", "name": "OpenCode Desktop", "category": "development", "scope": "user", "tags": ["common"] },
+
+    { "id": "Mozilla.Firefox", "name": "Mozilla Firefox", "category": "browsers", "scope": "machine", "tags": ["common"] },
+
+    { "id": "Audacity.Audacity", "name": "Audacity", "category": "media", "scope": "machine", "tags": ["common"] },
+    { "id": "clsid2.mpc-hc", "name": "MPC-HC", "category": "media", "scope": "machine", "tags": ["common"] },
+    { "id": "OBSProject.OBSStudio", "name": "OBS Studio", "category": "media", "scope": "machine", "tags": ["common"] },
+    { "id": "FxSound.FxSound", "name": "FxSound", "category": "media", "scope": "machine", "tags": ["desktop"] },
+    { "id": "CreativeTechnology.OpenAL", "name": "OpenAL", "category": "media", "scope": "machine", "optional": true, "tags": ["common"] },
+
+    { "id": "KDE.Krita", "name": "Krita", "category": "graphics", "scope": "machine", "tags": ["common"] },
+    { "id": "BlenderFoundation.Blender", "name": "Blender", "category": "graphics", "scope": "machine", "tags": ["common"] },
+    { "id": "DuongDieuPhap.ImageGlass", "name": "ImageGlass", "category": "graphics", "scope": "machine", "tags": ["common"] },
+
+    { "id": "Valve.Steam", "name": "Steam", "category": "gaming", "scope": "machine", "tags": ["desktop"] },
+    { "id": "Ubisoft.Connect", "name": "Ubisoft Connect", "category": "gaming", "scope": "machine", "tags": ["desktop"] },
+    { "id": "RockstarGames.Launcher", "name": "Rockstar Games Launcher", "category": "gaming", "scope": "machine", "tags": ["desktop"] },
+    { "id": "Guru3D.Afterburner", "name": "MSI Afterburner", "category": "gaming", "scope": "machine", "tags": ["desktop"] },
+    { "id": "Guru3D.RTSS", "name": "RivaTuner Statistics Server", "category": "gaming", "scope": "machine", "tags": ["desktop"] },
+
+    { "id": "7zip.7zip", "name": "7-Zip", "category": "utilities", "scope": "machine", "tags": ["common"] },
+    { "id": "Flow-Launcher.Flow-Launcher", "name": "Flow Launcher", "category": "utilities", "scope": "user", "tags": ["common"] },
+    { "id": "Devolutions.UniGetUI", "name": "UniGetUI", "category": "utilities", "scope": "machine", "tags": ["common"] },
+    { "id": "CharlesMilette.TranslucentTB", "name": "TranslucentTB", "category": "utilities", "scope": "machine", "tags": ["common"] },
+    { "id": "AntibodySoftware.WizTree", "name": "WizTree", "category": "utilities", "scope": "machine", "tags": ["common"] },
+    { "id": "IridiumIO.CompactGUI", "name": "CompactGUI", "category": "utilities", "scope": "machine", "tags": ["common"] },
+    { "id": "Klocman.BulkCrapUninstaller", "name": "Bulk Crap Uninstaller", "category": "utilities", "scope": "machine", "tags": ["common"] },
+    { "id": "WinsiderSS.SystemInformer", "name": "System Informer", "category": "utilities", "scope": "machine", "tags": ["common"] },
+
+    { "id": "Microsoft.Sysinternals.Autoruns", "name": "Sysinternals Autoruns", "category": "system", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.Sysinternals.ProcessExplorer", "name": "Sysinternals Process Explorer", "category": "system", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.Sysinternals.ProcessMonitor", "name": "Sysinternals Process Monitor", "category": "system", "scope": "machine", "tags": ["common"] },
+    { "id": "Microsoft.Sysinternals.TCPView", "name": "Sysinternals TCPView", "category": "system", "scope": "machine", "tags": ["common"] },
+    { "id": "REALiX.HWiNFO", "name": "HWiNFO", "category": "system", "scope": "machine", "tags": ["desktop"] },
+    { "id": "Rem0o.FanControl", "name": "FanControl", "category": "system", "scope": "machine", "tags": ["desktop"] },
+    { "id": "CrystalDewWorld.CrystalDiskInfo", "name": "CrystalDiskInfo", "category": "system", "scope": "machine", "tags": ["common"] },
+    { "id": "CrystalDewWorld.CrystalDiskMark", "name": "CrystalDiskMark", "category": "system", "scope": "machine", "tags": ["common"] },
+    { "id": "namazso.PawnIO", "name": "PawnIO", "category": "system", "scope": "machine", "optional": true, "tags": ["desktop"] },
+
+    { "id": "Happ.Happ", "name": "Happ", "category": "network", "scope": "user", "tags": ["common"] },
+    { "id": "ClashVergeRev.ClashVergeRev", "name": "Clash Verge Rev", "category": "network", "scope": "user", "optional": true, "tags": ["common"] },
+
+    { "id": "Microsoft.VCRedist.2015+.x64", "name": "Visual C++ 2015–2022 Redistributable (x64)", "category": "runtimes", "scope": "machine", "optional": true, "tags": ["common"] },
+    { "id": "Microsoft.DotNet.DesktopRuntime.10", "name": ".NET Desktop Runtime 10", "category": "runtimes", "scope": "machine", "optional": true, "tags": ["common"] }
   ]
 }

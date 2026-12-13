@@ -21,6 +21,7 @@ public sealed partial class ConfigsViewModel : PageViewModelBase
 {
     private readonly IConfigDeploymentService _deployment;
     private readonly IConfigBackupService _backup;
+    private readonly IConfigCatalogService _catalog;
     private readonly IGitService _git;
     private readonly IUserDialog _dialogs;
     private readonly ILinkLauncher _launcher;
@@ -29,6 +30,7 @@ public sealed partial class ConfigsViewModel : PageViewModelBase
     public ConfigsViewModel(
         IConfigDeploymentService deployment,
         IConfigBackupService backup,
+        IConfigCatalogService catalog,
         IGitService git,
         IUserDialog dialogs,
         ILinkLauncher launcher,
@@ -39,6 +41,7 @@ public sealed partial class ConfigsViewModel : PageViewModelBase
     {
         _deployment = deployment ?? throw new ArgumentNullException(nameof(deployment));
         _backup = backup ?? throw new ArgumentNullException(nameof(backup));
+        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _git = git ?? throw new ArgumentNullException(nameof(git));
         _dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));
         _launcher = launcher ?? throw new ArgumentNullException(nameof(launcher));
@@ -68,7 +71,9 @@ public sealed partial class ConfigsViewModel : PageViewModelBase
     private string _gitText = "Состояние git не проверялось.";
 
     [RelayCommand]
-    private Task PlanAsync() => RunAsync("Сравнение конфигов...", async () =>
+    private Task PlanAsync() => RunAsync("Сравнение конфигов...", PlanCoreAsync);
+
+    private async Task PlanCoreAsync()
     {
         var manifest = _data.LoadManifest();
         var plan = await _deployment
@@ -83,7 +88,35 @@ public sealed partial class ConfigsViewModel : PageViewModelBase
         GitText = status.IsRepository
             ? $"Ветка {status.Branch ?? "(detached)"}, изменённых файлов {status.ChangedFiles.Count}."
             : status.Error ?? "Репозиторий не найден.";
-    });
+    }
+
+    [RelayCommand]
+    private Task AddAsync()
+    {
+        var request = _dialogs.PromptForConfig(_data.ConfigsRoot);
+        if (request is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        return RunAsync("Добавление конфига в манифест...", async () =>
+        {
+            var result = _catalog.Add(request, _data.ConfigsRoot, _data.ManifestPath);
+            if (!result.Succeeded)
+            {
+                Error = result.Error;
+                Summary = "Конфиг не добавлен.";
+                return;
+            }
+
+            Error = string.Empty;
+            Logger.Info($"Конфиг {result.Id} добавлен: {result.Source} -> {result.Target}");
+
+            await PlanCoreAsync().ConfigureAwait(true);
+            Summary = $"Добавлен «{result.Id}»: {result.Target}. " +
+                      "Файл скопирован в configs, осталось выполнить git commit/push.";
+        });
+    }
 
     [RelayCommand]
     private async Task ApplyAsync()

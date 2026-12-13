@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
+using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using WinHello.App.Services;
@@ -13,6 +15,8 @@ public sealed record WingetRowViewModel(
     string Title,
     string Id,
     string Details,
+    string CategoryTitle,
+    int CategoryOrder,
     bool Installed,
     bool UpgradeAvailable);
 
@@ -20,13 +24,17 @@ public sealed record GithubRowViewModel(
     GithubPackage Package,
     string Title,
     string Repo,
-    string Installer);
+    string Installer,
+    string CategoryTitle,
+    int CategoryOrder);
 
 public sealed record ManualRowViewModel(
     ManualItem Item,
     string Title,
     string Url,
-    string Notes);
+    string Notes,
+    string CategoryTitle,
+    int CategoryOrder);
 
 public sealed partial class SoftwareViewModel : PageViewModelBase
 {
@@ -57,6 +65,10 @@ public sealed partial class SoftwareViewModel : PageViewModelBase
         _data = data ?? throw new ArgumentNullException(nameof(data));
         _paths = paths ?? throw new ArgumentNullException(nameof(paths));
 
+        WingetView = CreateView(WingetRows);
+        GithubView = CreateView(GithubRows);
+        ManualView = CreateView(ManualRows);
+
         Session.PropertyChanged += (_, args) =>
         {
             if (args.PropertyName == nameof(SessionState.Profile))
@@ -73,6 +85,12 @@ public sealed partial class SoftwareViewModel : PageViewModelBase
     public ObservableCollection<GithubRowViewModel> GithubRows { get; } = new();
 
     public ObservableCollection<ManualRowViewModel> ManualRows { get; } = new();
+
+    public ICollectionView WingetView { get; }
+
+    public ICollectionView GithubView { get; }
+
+    public ICollectionView ManualView { get; }
 
     [ObservableProperty]
     private string _wingetSummary = "Загрузка каталога...";
@@ -121,6 +139,8 @@ public sealed partial class SoftwareViewModel : PageViewModelBase
                 package.Name ?? package.Id,
                 package.Id,
                 package.Optional ? "опционально" : package.Scope ?? "авто",
+                CategoryTitle(package.Category),
+                CategoryOrder(package.Category),
                 _installedIds.Contains(package.Id),
                 _upgradeIds.Contains(package.Id)));
         }
@@ -132,18 +152,27 @@ public sealed partial class SoftwareViewModel : PageViewModelBase
                 package,
                 package.Name ?? package.Id,
                 package.Repo,
-                package.Installer.ToString()));
+                package.Installer.ToString(),
+                CategoryTitle(package.Category),
+                CategoryOrder(package.Category)));
         }
 
         ManualRows.Clear();
         foreach (var item in manual.ForProfile(Session.Profile))
         {
-            ManualRows.Add(new ManualRowViewModel(item, item.Name, item.Url, item.Notes ?? string.Empty));
+            ManualRows.Add(new ManualRowViewModel(
+                item,
+                item.Name,
+                item.Url,
+                item.Notes ?? string.Empty,
+                CategoryTitle(item.Category),
+                CategoryOrder(item.Category)));
         }
 
+        var wingetCategories = WingetRows.Select(row => row.CategoryTitle).Distinct().Count();
         WingetSummary =
-            $"Профиль {TweaksViewModel.ProfileTitle(Session.Profile)}: {WingetRows.Count} пакетов, " +
-            $"установлено {WingetRows.Count(row => row.Installed)}" +
+            $"Профиль {TweaksViewModel.ProfileTitle(Session.Profile)}: {WingetRows.Count} пакетов " +
+            $"в {wingetCategories} категориях, установлено {WingetRows.Count(row => row.Installed)}" +
             (WingetAvailable ? $", обновлений {_upgradeIds.Count}." : ", winget недоступен.");
 
         GithubSummary = $"{GithubRows.Count} программ из GitHub Releases.";
@@ -272,4 +301,49 @@ public sealed partial class SoftwareViewModel : PageViewModelBase
             ? $"Экспорт: {path}"
             : $"Ошибка экспорта: {result.Error}";
     });
+
+    private static ICollectionView CreateView(System.Collections.IList rows)
+    {
+        var view = new ListCollectionView(rows);
+        view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(WingetRowViewModel.CategoryTitle)));
+        view.SortDescriptions.Add(new SortDescription(nameof(WingetRowViewModel.CategoryOrder), ListSortDirection.Ascending));
+        view.SortDescriptions.Add(new SortDescription(nameof(WingetRowViewModel.Title), ListSortDirection.Ascending));
+        return view;
+    }
+
+    internal static string CategoryTitle(string? category) => category?.ToLowerInvariant() switch
+    {
+        SoftwareCategories.Development => "Разработка",
+        SoftwareCategories.Browsers => "Браузеры",
+        SoftwareCategories.Communication => "Общение",
+        SoftwareCategories.Media => "Аудио и видео",
+        SoftwareCategories.Graphics => "Графика и 3D",
+        SoftwareCategories.Gaming => "Игры и оверлеи",
+        SoftwareCategories.Utilities => "Утилиты",
+        SoftwareCategories.System => "Система и диагностика",
+        SoftwareCategories.Security => "Безопасность",
+        SoftwareCategories.Drivers => "Драйверы",
+        SoftwareCategories.Runtimes => "Среды выполнения",
+        SoftwareCategories.Office => "Офис",
+        SoftwareCategories.Network => "Сеть и прокси",
+        _ => "Прочее",
+    };
+
+    private static int CategoryOrder(string? category) => category?.ToLowerInvariant() switch
+    {
+        SoftwareCategories.Development => 0,
+        SoftwareCategories.Browsers => 1,
+        SoftwareCategories.Communication => 2,
+        SoftwareCategories.Media => 3,
+        SoftwareCategories.Graphics => 4,
+        SoftwareCategories.Gaming => 5,
+        SoftwareCategories.Utilities => 6,
+        SoftwareCategories.System => 7,
+        SoftwareCategories.Security => 8,
+        SoftwareCategories.Drivers => 9,
+        SoftwareCategories.Network => 10,
+        SoftwareCategories.Runtimes => 11,
+        SoftwareCategories.Office => 12,
+        _ => 99,
+    };
 }

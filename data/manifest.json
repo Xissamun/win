@@ -2,14 +2,6 @@
   "schemaVersion": 1,
   "files": [
     {
-      "id": "vscode-settings",
-      "source": "vscode/settings.json",
-      "target": "%APPDATA%\\Code\\User\\settings.json",
-      "processes": ["Code"],
-      "strategy": "jsonMerge",
-      "tags": ["common"]
-    },
-    {
       "id": "windows-terminal-settings",
       "source": "windows-terminal/settings.json",
       "target": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\settings.json",
@@ -18,9 +10,41 @@
       "tags": ["common"]
     },
     {
-      "id": "powershell-profile",
-      "source": "powershell/profile.ps1",
-      "target": "%USERPROFILE%\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+      "id": "flow-launcher-settings",
+      "source": "flow-launcher/Settings.json",
+      "target": "%APPDATA%\\FlowLauncher\\Settings\\Settings.json",
+      "processes": ["Flow.Launcher"],
+      "strategy": "jsonMerge",
+      "tags": ["common"]
+    },
+    {
+      "id": "git-config",
+      "source": "git/gitconfig",
+      "target": "%USERPROFILE%\\.gitconfig",
+      "strategy": "overwrite",
+      "tags": ["common"]
+    },
+    {
+      "id": "imageglass-settings",
+      "source": "imageglass/igconfig.json",
+      "target": "%LOCALAPPDATA%\\ImageGlass\\igconfig.json",
+      "processes": ["ImageGlass"],
+      "strategy": "jsonMerge",
+      "tags": ["common"]
+    },
+    {
+      "id": "audacity-settings",
+      "source": "audacity/audacity.cfg",
+      "target": "%APPDATA%\\audacity\\audacity.cfg",
+      "processes": ["audacity"],
+      "strategy": "overwrite",
+      "tags": ["common"]
+    },
+    {
+      "id": "krita-settings",
+      "source": "krita/kritarc",
+      "target": "%LOCALAPPDATA%\\kritarc",
+      "processes": ["krita"],
       "strategy": "overwrite",
       "tags": ["common"]
     }

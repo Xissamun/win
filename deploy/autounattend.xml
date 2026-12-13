@@ -3,11 +3,15 @@
   WinHello — шаблон автоустановки Windows 11 (amd64).
 
   Перед использованием замени:
-    REPLACE_LOCAL_ADMIN        — имя локального администратора
-    REPLACE_LOCAL_PASSWORD     — пароль локального администратора
-    REPLACE_COMPUTER_NAME      — имя компьютера (или оставь WINHELLO-PC)
+    Viverna              — локальный администратор (можно оставить как есть)
+    REPLACE_COMPUTER_NAME — имя компьютера (или оставь WINHELLO-PC)
     VK7JG-NPHTM-C97JM-9MPGT-3V66T — публичный generic-ключ Windows 11 Pro.
-                                   Для своей редакции/лицензии укажи свой ключ.
+                                   Он выбирает редакцию Pro, но не активирует систему;
+                                   для своей лицензии укажи свой ключ.
+
+  Разметка диска выполняется вручную в интерфейсе установщика: авторазметка и
+  WillWipeDisk намеренно убраны, чтобы установщик не стёр диск 0 молча.
+  Пароль локального администратора оставлен пустым.
 
   bootstrap.ps1 должен лежать на установочном носителе по пути:
     sources\$OEM$\$$\Setup\Scripts\bootstrap.ps1
@@ -40,57 +44,6 @@
                versionScope="nonSxS"
                xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-
-      <DiskConfiguration>
-        <WillShowUI>OnError</WillShowUI>
-        <Disk wcm:action="add">
-          <DiskID>0</DiskID>
-          <WillWipeDisk>true</WillWipeDisk>
-          <CreatePartitions>
-            <CreatePartition wcm:action="add">
-              <Order>1</Order>
-              <Type>EFI</Type>
-              <Size>300</Size>
-            </CreatePartition>
-            <CreatePartition wcm:action="add">
-              <Order>2</Order>
-              <Type>MSR</Type>
-              <Size>16</Size>
-            </CreatePartition>
-            <CreatePartition wcm:action="add">
-              <Order>3</Order>
-              <Type>Primary</Type>
-              <Extend>true</Extend>
-            </CreatePartition>
-          </CreatePartitions>
-          <ModifyPartitions>
-            <ModifyPartition wcm:action="add">
-              <Order>1</Order>
-              <PartitionID>1</PartitionID>
-              <Format>FAT32</Format>
-              <Label>System</Label>
-            </ModifyPartition>
-            <ModifyPartition wcm:action="add">
-              <Order>2</Order>
-              <PartitionID>3</PartitionID>
-              <Format>NTFS</Format>
-              <Label>Windows</Label>
-              <Letter>C</Letter>
-            </ModifyPartition>
-          </ModifyPartitions>
-        </Disk>
-      </DiskConfiguration>
-
-      <ImageInstall>
-        <OSImage>
-          <InstallTo>
-            <DiskID>0</DiskID>
-            <PartitionID>3</PartitionID>
-          </InstallTo>
-          <InstallToAvailablePartition>false</InstallToAvailablePartition>
-          <WillShowUI>OnError</WillShowUI>
-        </OSImage>
-      </ImageInstall>
 
       <UserData>
         <AcceptEula>true</AcceptEula>
@@ -169,12 +122,12 @@
       <UserAccounts>
         <LocalAccounts>
           <LocalAccount wcm:action="add">
-            <Name>REPLACE_LOCAL_ADMIN</Name>
-            <DisplayName>REPLACE_LOCAL_ADMIN</DisplayName>
+            <Name>Viverna</Name>
+            <DisplayName>Viverna</DisplayName>
             <Description>Локальный администратор WinHello</Description>
             <Group>Administrators</Group>
             <Password>
-              <Value>REPLACE_LOCAL_PASSWORD</Value>
+              <Value></Value>
               <PlainText>true</PlainText>
             </Password>
           </LocalAccount>
@@ -183,9 +136,9 @@
 
       <AutoLogon>
         <Enabled>true</Enabled>
-        <Username>REPLACE_LOCAL_ADMIN</Username>
+        <Username>Viverna</Username>
         <Password>
-          <Value>REPLACE_LOCAL_PASSWORD</Value>
+          <Value></Value>
           <PlainText>true</PlainText>
         </Password>
         <LogonCount>1</LogonCount>
