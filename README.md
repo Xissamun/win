@@ -8,8 +8,8 @@
 
 ## Статус
 
-Этап 0 — каркас решения: solution, проекты, абстракции, CLI, тесты, CI,
-JSON-схемы данных.
+- Этап 0 — каркас решения: solution, проекты, абстракции, CLI, тесты, CI, JSON-схемы.
+- Этап 1 — движок твиков реестра: `plan` / `apply` / `revert` с журналом прежних значений.
 
 ## Структура
 
@@ -39,9 +39,26 @@ dotnet test WinHello.slnx
 ```powershell
 dotnet run --project src/WinHello.Cli -- help
 dotnet run --project src/WinHello.Cli -- doctor
+
+dotnet run --project src/WinHello.Cli -- tweaks validate
+dotnet run --project src/WinHello.Cli -- tweaks list --profile desktop
+dotnet run --project src/WinHello.Cli -- tweaks plan --profile desktop
+dotnet run --project src/WinHello.Cli -- tweaks apply --profile desktop --dry-run
+dotnet run --project src/WinHello.Cli -- tweaks apply --profile desktop
+dotnet run --project src/WinHello.Cli -- tweaks revert
 ```
 
 `doctor` печатает окружение и проверяет state store и запуск процессов.
+`tweaks plan` только читает реестр; `apply` пишет значения и сохраняет журнал
+прежних значений, `revert` восстанавливает журнал (и удаляет значения,
+которых раньше не было).
+
+## Твики
+
+Описаны в `data/tweaks.json` (schema: `data/schema/tweaks.schema.json`).
+Поддерживаются профили `common`, `desktop`, `laptop`, корни `HKLM`/`HKCU`/
+`HKCR`/`HKU`/`HKCC` с суффиксом `32`/`64`, типы `dword`, `qword`, `string`,
+`expandString`, `multiString`, `binary`.
 
 ## Требования
 
