@@ -73,7 +73,9 @@ dotnet publish src/WinHello.App -c Release -r win-x64 --self-contained true `
   Если заданы секреты `SIGNING_PFX_BASE64` и `SIGNING_PFX_PASSWORD`, файл
   дополнительно подписывается Authenticode.
 - `.github/workflows/pages.yml` — публикует `site/`, `data/` и `deploy/` на
-  GitHub Pages: <https://xissamun.github.io/win/>.
+  GitHub Pages: <https://xissamun.github.io/win/>. Перед первым запуском
+  включи Pages в Settings → Pages → Source: **GitHub Actions** (GITHUB_TOKEN
+  не может создать сайт сам).
 
 Релиз:
 
