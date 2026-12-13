@@ -192,10 +192,16 @@
       </AutoLogon>
 
       <FirstLogonCommands>
+        <!--
+          Релизы собираются GitHub Actions. Пока секреты подписи не настроены,
+          файл не имеет действительной Authenticode-подписи, поэтому bootstrap
+          запускается с -AllowUnsigned. SHA256 из SHA256SUMS проверяется всегда.
+          После настройки подписи убери -AllowUnsigned.
+        -->
         <SynchronousCommand wcm:action="add">
           <Order>1</Order>
           <Description>WinHello bootstrap</Description>
-          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Windows\Setup\Scripts\bootstrap.ps1</CommandLine>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Windows\Setup\Scripts\bootstrap.ps1 -AllowUnsigned</CommandLine>
           <RequiresUserInput>false</RequiresUserInput>
         </SynchronousCommand>
       </FirstLogonCommands>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WinHello — конвейер развёртывания Windows 11</title>
+  <meta name="description" content="Zero-touch установка Windows 11, пост-инсталляционная настройка и управление конфигурацией в одном приложении." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1b2d'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,sans-serif' font-size='30' font-weight='700' fill='%234da3ff' text-anchor='middle'%3EWH%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav">
+        <div class="brand">
+          <span class="mark">WH</span>
+          <span>WinHello</span>
+        </div>
+        <div class="nav-links">
+          <a href="#start">Установка</a>
+          <a href="#data">Данные</a>
+          <a href="#deploy">Развёртывание</a>
+          <a href="https://github.com/Xissamun/win" rel="noopener">GitHub</a>
+        </div>
+      </nav>
+
+      <div class="hero-body">
+        <p class="eyebrow">Windows 11 · .NET 10 · WPF</p>
+        <h1>От чистой установки<br />до готовой системы</h1>
+        <p class="lead">
+          WinHello объединяет автоустановку Windows, декларативные твики реестра,
+          политики безопасности, каталоги программ и синхронизацию конфигов.
+          Никаких симлинков и ручной настройки после переустановки.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/Xissamun/win/releases/latest" rel="noopener">
+            Скачать WinHello.exe
+          </a>
+          <a class="button ghost" href="#start">Быстрый старт</a>
+        </div>
+        <ul class="facts">
+          <li><strong>1</strong> автономный exe</li>
+          <li><strong>18</strong> правил ASR</li>
+          <li><strong>3</strong> источника ПО</li>
+          <li><strong>0</strong> лишних утилит</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="start" class="section wrap">
+      <h2>Быстрый старт</h2>
+      <p class="section-lead">
+        Скачай последний релиз или разверни приложение скриптом. Bootstrap проверяет
+        SHA256, устанавливает WinHello в <code>C:\Tools\WinHello</code> и создаёт ярлыки.
+      </p>
+      <div class="grid two">
+        <article class="card">
+          <h3>Готовый релиз</h3>
+          <p>Скачай <code>WinHello.exe</code> и <code>SHA256SUMS</code> со страницы релизов, сверь хеш и запусти приложение от имени администратора.</p>
+          <pre><code>Get-FileHash .\WinHello.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS</code></pre>
+        </article>
+        <article class="card">
+          <h3>Скрипт bootstrap</h3>
+          <p>Автоматическая установка из последнего релиза с проверкой хеша и подписи.</p>
+          <pre><code>$url = 'https://xissamun.github.io/win/deploy/bootstrap.ps1'
+$dst = Join-Path $env:TEMP 'bootstrap.ps1'
+Invoke-WebRequest $url -OutFile $dst
+powershell -NoProfile -ExecutionPolicy Bypass -File $dst -AllowUnsigned</code></pre>
+        </article>
+      </div>
+      <div class="notice">
+        <strong>Подпись.</strong> Релизы собираются автоматически. Если секреты подписи не
+        настроены, файл не подписан — используй <code>-AllowUnsigned</code>. SHA256 из
+        <code>SHA256SUMS</code> проверяется всегда.
+      </div>
+    </section>
+
+    <section id="data" class="section wrap">
+      <h2>Публичные данные</h2>
+      <p class="section-lead">
+        Статические JSON-файлы доступны по HTTPS без авторизации. Именно их читает
+        WinHello при планировании и применении изменений.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Файл</th><th>Назначение</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="data/tweaks.json">tweaks.json</a></td><td>18 твиков реестра с профилями и значениями для отката</td></tr>
+            <tr><td><a href="data/asr-rules.json">asr-rules.json</a></td><td>18 управляемых правил Attack Surface Reduction</td></tr>
+            <tr><td><a href="data/defender.json">defender.json</a></td><td>PUA, сеть, облачный уровень и телеметрия Defender</td></tr>
+            <tr><td><a href="data/exploit-protection.json">exploit-protection.json</a></td><td>Системные митигации CFG, DEP, ASLR</td></tr>
+            <tr><td><a href="data/manifest.json">manifest.json</a></td><td>Карта файлов конфигурации и стратегий развёртывания</td></tr>
+            <tr><td><a href="data/winget.json">winget.json</a></td><td>Каталог пакетов winget</td></tr>
+            <tr><td><a href="data/github.json">github.json</a></td><td>Прямые релизы GitHub с ожидаемыми SHA256</td></tr>
+            <tr><td><a href="data/manual.json">manual.json</a></td><td>Карточки программ с ручной установкой</td></tr>
+            <tr><td><a href="data/schema/manifest.schema.json">schema/</a></td><td>JSON-схемы публичных документов</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        Контрольные суммы: <a href="data/SHA256SUMS">data/SHA256SUMS</a>.
+        Версия публикации: <a href="version.json">version.json</a>.
+      </p>
+    </section>
+
+    <section id="deploy" class="section wrap">
+      <h2>Развёртывание</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3><a href="deploy/autounattend.xml">autounattend.xml</a></h3>
+          <p>Ответы установщика Windows 11: разметка диска, локальный администратор, автологин и первый запуск bootstrap.</p>
+        </article>
+        <article class="card">
+          <h3><a href="deploy/bootstrap.ps1">bootstrap.ps1</a></h3>
+          <p>Загрузка релиза, проверка SHA256 и Authenticode, установка в <code>C:\Tools\WinHello</code>, ярлыки и запуск.</p>
+        </article>
+        <article class="card">
+          <h3><a href="deploy/RECOVERY.md">RECOVERY.md</a></h3>
+          <p>Обязательная процедура восстановления: точки восстановления, WinRE и порядок отключения политик.</p>
+        </article>
+      </div>
+      <p class="muted">
+        Подробная инструкция по установочному носителю — в
+        <a href="deploy/README.md">deploy/README.md</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>WinHello · Xissamun</span>
+      <span id="version">версия загружается…</span>
+      <a href="https://github.com/Xissamun/win" rel="noopener">Исходный код</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

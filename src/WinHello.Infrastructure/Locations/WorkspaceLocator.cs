@@ -33,6 +33,12 @@ public static class WorkspaceLocator
             }
         }
 
+        // Автономная single-file сборка: данные лежат внутри WinHello.exe.
+        if (EmbeddedDataStore.TryResolveEmbeddedFile(relativePath, out var embedded))
+        {
+            return embedded;
+        }
+
         throw new FileNotFoundException(
             $"Не удалось найти '{relativePath}'. Укажите путь явно.");
     }
@@ -61,6 +67,12 @@ public static class WorkspaceLocator
             {
                 return candidate;
             }
+        }
+
+        // Автономная single-file сборка: распаковываем встроенный data/ в профиль.
+        if (string.Equals(name, "data", StringComparison.OrdinalIgnoreCase))
+        {
+            return EmbeddedDataStore.ExtractToLocalAppData();
         }
 
         throw new DirectoryNotFoundException(

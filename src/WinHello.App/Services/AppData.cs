@@ -68,10 +68,10 @@ public sealed class AppData
         {
             return WorkspaceLocator.FindDirectory("data");
         }
-        catch (DirectoryNotFoundException ex)
+        catch (Exception ex)
         {
-            _logger.Error("Каталог data не найден.", ex);
-            return Path.Combine(AppContext.BaseDirectory, "data");
+            _logger.Error("Каталог data не найден; распаковываю встроенные данные.", ex);
+            return EmbeddedDataStore.ExtractToLocalAppData();
         }
     }
 

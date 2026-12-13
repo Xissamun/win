@@ -203,7 +203,7 @@ try {
 
     Write-Log 'Ярлыки созданы.'
 
-    # TODO (stage 4): развернуть manifest.json/configs и выполнить первичную настройку.
+    # Профильные твики, безопасность и конфиги применяются в GUI WinHello.
     if (-not $SkipLaunch) {
         Write-Log 'Запуск WinHello.'
         Start-Process -FilePath $target -WorkingDirectory $InstallDirectory

@@ -70,6 +70,13 @@ USB:\
    - запускает `WinHello.exe`.
 3. Лог: `%ProgramData%\WinHello\bootstrap.log`.
 
+`FirstLogonCommands` вызывает bootstrap с `-AllowUnsigned`, пока в репозитории не
+настроены секреты подписи. SHA256 из `SHA256SUMS` проверяется в любом случае.
+После настройки подписи убери `-AllowUnsigned` из `autounattend.xml`.
+
+Актуальные файлы также публикуются на GitHub Pages:
+`https://xissamun.github.io/win/deploy/bootstrap.ps1`.
+
 Запуск вручную (например, для отладки):
 
 ```powershell
@@ -111,5 +118,6 @@ winhello tweaks apply --profile desktop
   или используй проверенный для своей сборки способ.
 - Пароль в `autounattend.xml` хранится в открытом виде. Храни файл как секрет,
   не публикуй заполненную копию и не коммить её в git.
-- `bootstrap.ps1` не разворачивает `manifest.json`/`configs`: это этап 4.
+- `bootstrap.ps1` устанавливает только приложение: твики, политики и конфиги
+  применяются уже в GUI WinHello по выбранному профилю.
 - Скрипт не отключает UAC и не добавляет исключения Defender.

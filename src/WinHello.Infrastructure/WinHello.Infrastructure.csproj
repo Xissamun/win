@@ -8,4 +8,14 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
   </ItemGroup>
 
+  <!--
+    Публичные JSON-данные встраиваются в сборку, чтобы автономный WinHello.exe
+    работал без папки data рядом с файлом. При запуске они распаковываются в
+    %LOCALAPPDATA%\WinHello\data, если рядом с exe нет data/ из репозитория.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\data\**\*.json"
+                      LogicalName="WinHello.Data/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

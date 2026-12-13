@@ -16,6 +16,9 @@
   SHA256-сравнение конфигов, стратегии `overwrite`/`jsonMerge`/`textAppend`,
   резервные копии, git-синхронизация, обслуживание (SFC, DISM, точки
   восстановления) и WPF-интерфейс с журналом выполнения в реальном времени.
+- Этап 4 — CI/CD: GitHub Actions собирает автономный single-file `WinHello.exe`
+  (`win-x64`, .NET 10), публикует релиз с `SHA256SUMS` и выкладывает статический
+  сайт с данными и скриптами на GitHub Pages.
 
 ## Структура
 
@@ -39,6 +42,8 @@ data/
   manual.json             карточки ручной установки
 deploy/                   autounattend.xml, bootstrap.ps1, RECOVERY.md
 configs/                  личные конфиги, синхронизируемые через git
+site/                     статическая страница GitHub Pages
+.github/workflows/        CI, Release (exe) и Pages (статика)
 ```
 
 ## Сборка и тесты
@@ -46,6 +51,35 @@ configs/                  личные конфиги, синхронизиру�
 ```powershell
 dotnet build WinHello.slnx
 dotnet test WinHello.slnx
+```
+
+Автономная сборка (как в релизе):
+
+```powershell
+dotnet publish src/WinHello.App -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true -o publish
+```
+
+Публичные JSON-файлы из `data/` встроены в сборку. Если рядом с `WinHello.exe`
+нет каталога `data/`, приложение распаковывает встроенные данные в
+`%LOCALAPPDATA%\WinHello\data`. Поэтому релиз состоит из одного exe.
+
+## Релизы и GitHub Pages
+
+- `.github/workflows/ci.yml` — сборка и тесты на каждый push и pull request.
+- `.github/workflows/release.yml` — по тегу `v*` (или вручную) собирает
+  self-contained `WinHello.exe`, пишет `SHA256SUMS` и создаёт GitHub Release.
+  Если заданы секреты `SIGNING_PFX_BASE64` и `SIGNING_PFX_PASSWORD`, файл
+  дополнительно подписывается Authenticode.
+- `.github/workflows/pages.yml` — публикует `site/`, `data/` и `deploy/` на
+  GitHub Pages: <https://xissamun.github.io/win/>.
+
+Релиз:
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 ## CLI
@@ -180,5 +214,6 @@ dotnet run --project src/WinHello.App
 
 ## Требования
 
-- Windows 10/11
-- .NET SDK 10.0.100+
+- Windows 10/11 x64
+- Для разработки: .NET SDK 10.0.100+
+- Для запуска релизного `WinHello.exe` установленный .NET не нужен

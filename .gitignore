@@ -5,6 +5,7 @@
 [Rr]elease/
 artifacts/
 publish/
+_site/
 
 # IDE
 .vs/

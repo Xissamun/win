@@ -3,6 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
+    <AssemblyName>WinHello</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,13 +14,6 @@
   <ItemGroup>
     <ProjectReference Include="..\WinHello.Core\WinHello.Core.csproj" />
     <ProjectReference Include="..\WinHello.Infrastructure\WinHello.Infrastructure.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="..\..\data\*.json" Link="data\%(Filename)%(Extension)"
-          CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\data\schema\*.json" Link="data\schema\%(Filename)%(Extension)"
-          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

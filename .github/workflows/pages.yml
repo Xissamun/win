@@ -1,0 +1,91 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "data/**"
+      - "deploy/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble static site
+        shell: pwsh
+        run: |
+          $output = '_site'
+          if (Test-Path -LiteralPath $output) {
+              Remove-Item -LiteralPath $output -Recurse -Force
+          }
+          New-Item -ItemType Directory -Path $output | Out-Null
+
+          Copy-Item -Path 'site\*' -Destination $output -Recurse -Force
+          Copy-Item -Path 'data' -Destination (Join-Path $output 'data') -Recurse -Force
+          New-Item -ItemType Directory -Path (Join-Path $output 'deploy') | Out-Null
+          Copy-Item -Path 'deploy\bootstrap.ps1', 'deploy\autounattend.xml', `
+                    'deploy\README.md', 'deploy\RECOVERY.md' `
+            -Destination (Join-Path $output 'deploy') -Force
+
+          # GitHub Pages не должен прогонять файлы через Jekyll.
+          New-Item -ItemType File -Path (Join-Path $output '.nojekyll') -Force | Out-Null
+
+          $commit = $env:GITHUB_SHA
+          $version = @{
+              application = 'WinHello'
+              commit      = $commit
+              ref         = $env:GITHUB_REF_NAME
+              builtAt     = (Get-Date).ToUniversalTime().ToString('o')
+              run         = $env:GITHUB_RUN_NUMBER
+          }
+          $version | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'version.json') -Encoding UTF8
+
+          $sums = Get-ChildItem (Join-Path $output 'data') -File -Filter '*.json' |
+              Sort-Object Name |
+              ForEach-Object {
+                  $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+                  "$hash  $($_.Name)"
+              }
+          $sums | Set-Content -LiteralPath (Join-Path $output 'data\SHA256SUMS') -Encoding ascii
+
+          Get-ChildItem $output -Recurse -File |
+              Select-Object @{ Name = 'path'; Expression = { $_.FullName.Substring((Resolve-Path $output).Path.Length + 1) } }, Length |
+              Format-Table -AutoSize
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
